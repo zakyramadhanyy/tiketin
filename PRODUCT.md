@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML/CSS/JS (user's choice): a single index.html with vanilla CSS and JS, no build step.
+Static HTML/CSS/JS (user's choice): vanilla HTML pages at the root with CSS in css/ and JS in js/, no build step.
 
 ## Users
 

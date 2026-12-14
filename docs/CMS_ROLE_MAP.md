@@ -1,14 +1,14 @@
 # CMS Tiketo: pemetaan fitur per role
 
-Pemetaan isi `CMS_Feature_List_By_Role.pdf` ke prototipe di folder ini. Semua halaman memakai design system landing (lihat `DESIGN.md`). Data organizer adalah **data contoh**; data superadmin disalin dari CMS asli pada 12 Nov 2026.
+Pemetaan isi `CMS_Feature_List_By_Role.pdf` ke prototipe di folder ini. Semua halaman memakai design system landing (lihat `../DESIGN.md`). Data organizer adalah **data contoh**; data superadmin disalin dari CMS asli pada 12 Nov 2026.
 
 ## File
 
 | File | Isi |
 |---|---|
-| `cms.html` | Shell CMS: login, sidebar per role, header, router, guard UI, seluruh halaman Superadmin |
-| `cms-organizer.js` | Seluruh halaman Organizer, paywall, modal upgrade & add-on |
-| `cms-data.js` | Data contoh organizer + penyimpanan bersama (localStorage) untuk sinkron antar-tab |
+| `cms.html` + `css/cms.css` + `js/cms.js` | Shell CMS: login, sidebar per role, header, router, guard UI, seluruh halaman Superadmin |
+| `js/cms-organizer.js` | Seluruh halaman Organizer, paywall, modal upgrade & add-on |
+| `js/cms-data.js` | Data contoh organizer + penyimpanan bersama (localStorage) untuk sinkron antar-tab |
 | `scan.html` | Standalone Scanner PWA (`/scan`): Barcode gun, Kamera QR, Face recognition |
 | `screen.html` | Layar panggung / TV: `#quiz`, `#bingo`, `#luckydraw`, `#photohunt` |
 

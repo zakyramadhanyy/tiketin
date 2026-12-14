@@ -142,7 +142,7 @@ Redesigned 14 Dec 2026. Features and page structure follow the live admin at adm
 - **Motion**: unchanged from the previous console: sliding segment thumbs, count-up KPIs, 260ms skeleton on first visit, toasts on a navy pill (mint check icon). All yields to `prefers-reduced-motion`.
 - **Scanner kiosk (`scan.html`)** shares the violet action color. **Stage screen (`screen.html`)** is untouched: attendee-facing, its own dark sky world.
 
-### CMS per role (cms.html + cms-organizer.js + cms-data.js) and field surfaces
+### CMS per role (cms.html + js/cms.js + js/cms-organizer.js + js/cms-data.js) and field surfaces
 
 The CMS is one shell with a login screen; the role of the signed-in account decides the menu (see `CMS_ROLE_MAP.md`). Shared rules added for the role build:
 
