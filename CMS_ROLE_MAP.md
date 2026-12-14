@@ -1,4 +1,4 @@
-# CMS Antigravity: pemetaan fitur per role
+# CMS Tiketo: pemetaan fitur per role
 
 Pemetaan isi `CMS_Feature_List_By_Role.pdf` ke prototipe di folder ini. Semua halaman memakai design system landing (lihat `DESIGN.md`). Data organizer adalah **data contoh**; data superadmin disalin dari CMS asli pada 12 Nov 2026.
 
@@ -26,16 +26,24 @@ Akun demo ada di layar login (kata sandi apa pun, min. 6 karakter).
 
 ## 2. Superadmin
 
-| Grup | Halaman | Fitur PDF → implementasi |
+Struktur menu dan fitur mengikuti admin live di admin.tiketo.id (disurvei 14 Des 2026). Tampilan memakai dunia visual Tiketo (lihat `DESIGN.md`, bagian CMS console).
+
+| Grup | Halaman | Fitur → implementasi |
 |---|---|---|
-| Platform | Overview & KPI `#overview` | KPI GMV/tenant/tiket/check-in, distribusi paket, statistik add-on, Quick Command (antrean, tenant, SMTP, sistem), aktivitas terkini |
-| | Kelola Harga & Paket `#pricing` | Buat/edit paket (modal 2 kolom), toggle entitlement `canCustomForm`, `canScanQR`, `canFaceCheckin`, `canExportExcel`; hapus paket, atau nonaktifkan bila masih dipakai tenant |
-| | Modul & Add-on `#addons` | 6 add-on termasuk `PHOTO_HUNT` dan `FACE_RECOGNITION` (tarif "Belum diatur" sampai diisi), modal ubah tarif, aktif/nonaktif |
-| | SMTP & Email `#smtp` | Mode server SMTP / API key relay, identitas pengirim, simpan → kirim email uji → aktif; titik hijau di sidebar saat aktif |
-| Organizer & Transaksi | Direktori Tenant `#tenants` | Sakelar ACTIVE/INACTIVE dengan konfirmasi (memutus sesi), modal hak akses: paket, 4 entitlement, add-on aktif |
-| | Antrean Mutasi `#transactions` | Filter PENDING/VERIFIED/REJECTED, badge pending di sidebar, modal pratinjau bukti (gambar unggahan organizer tampil di sini) dengan aksi verifikasi/tolak langsung |
-| Audit & Keamanan | Log Audit `#audit` | Waktu relatif + absolut WIB, filter aktor ALL/SUPERADMIN/ORGANIZER, kode aksi `VERIFIKASI_MUTASI`, `CHECKIN_TIKET_GERBANG`, `UPDATE_TENANT_ACCESS`, dll. |
+| Menu | Overview & KPI `#overview` | KPI GMV/tenant/tiket/check-in, distribusi paket, statistik add-on, pintasan (antrean, tenant, SMTP, sistem), aktivitas terkini |
+| | Kelola Harga & Paket `#pricing` | Buat/edit paket (modal 2 kolom), toggle entitlement `canCustomForm`, `canScanQR`, `canFaceCheckin`, `canExportExcel`; hapus paket, atau nonaktifkan bila masih dipakai tenant; tarif sewa modul |
+| | Modul & Add-on `#addons` | Add-on termasuk `PHOTO_HUNT` dan `FACE_RECOGNITION` (tarif "Belum diatur" sampai diisi), modal ubah tarif, aktif/nonaktif |
+| | Pengumuman Platform `#announcements` | Form judul, kategori banner INFO/WARNING/MAINTENANCE, isi, opsi email broadcast (butuh SMTP aktif); riwayat dengan arsipkan/tayangkan lagi/hapus. Pengumuman tayang jadi banner di CMS organizer |
+| Organizer | Direktori Tenant `#tenants` | Cari, **Tambah organizer** (nama, slug, email, paket; langsung aktif), **Detail** (kuota, hak akses, event, transaksi), Atur akses (paket, entitlement, add-on), sakelar ACTIVE/INACTIVE, tautan publik |
+| | Direktori Event `#all-events` | Semua event lintas tenant, filter Semua/Terbit/Draf/Ditangguhkan + cari, Buat event platform (untuk tenant terpilih, cek kuota paket), aksi Publik, **Support** (masuk ke dasbor organizer), Suspend/Pulihkan |
+| Transaction | Antrean Mutasi `#transactions` | Filter PENDING/VERIFIED/REJECTED, **Ekspor CSV** (mengikuti filter), badge pending di sidebar, pratinjau bukti dengan verifikasi/tolak |
+| Keamanan & Audit | Tim & Akses Internal `#staff` | Penjelasan peran SUPERADMIN/FINANCE_ADMIN/MODERATOR_ADMIN, tambah staff, ubah peran, aktif/nonaktif (akun sendiri terkunci) |
+| | Log Audit `#audit` | Waktu relatif + absolut WIB, filter aktor, kode aksi termasuk `CREATE_TENANT`, `SUSPEND_EVENT`, `SUPPORT_IMPERSONATE`, `BUAT_PENGUMUMAN`, `UPDATE_PLATFORM_SETTINGS`, `EXPORT_MUTASI` |
 | | Status & Kendala Sistem `#system-health` | Komponen, diagnostik, riwayat insiden, badge SLA |
+| Pengaturan | Platform & Pembayaran `#platform-settings` | Mode terkunci → Edit pengaturan: nama platform, WhatsApp CS, logo, favicon (langsung dipakai tab CMS), rekening bank tujuan (tambah/hapus), QRIS, instruksi pembayaran. Rekening tampil di modal upgrade organizer dan pratinjau bukti transfer |
+| | Pengaturan SMTP `#smtp` | Mode server SMTP / API key relay, identitas pengirim, simpan → kirim email uji → aktif; titik mint di sidebar saat aktif |
+
+**Mode dukungan.** Tombol Support (Direktori Event) atau "Masuk mode dukungan" (Detail tenant) membuka CMS organizer tenant itu. Header menampilkan "Mode dukungan · nama tenant" dan tombol "Kembali ke Superadmin". Masuk dan keluar tercatat di log audit; mode ini bertahan saat halaman dimuat ulang.
 
 ## 3. Organizer
 
@@ -77,4 +85,6 @@ Akun demo ada di layar login (kata sandi apa pun, min. 6 karakter).
 - Face recognition di `scan.html` masih simulasi. Kamera menyala, tetapi hasil cocok dipilih dari peserta terdaftar karena dataset wajah belum terhubung.
 - Tarif `PHOTO_HUNT` dan `FACE_RECOGNITION` belum ada di CMS asli, jadi sengaja dibiarkan "Belum diatur".
 - Bahasa EN baru mencakup navigasi, header, dan login. Isi halaman masih Bahasa Indonesia.
+- Peran FINANCE_ADMIN dan MODERATOR_ADMIN bisa dibuat di Tim & Akses, tetapi belum ada akun demo yang login dengan menu terbatas.
+- Data tenant dan transaksi tetap data contoh lama. Tenant nyata yang terlihat di admin live sengaja tidak disalin karena berisi email pribadi pelanggan.
 - Peta, QR, dan Excel memakai library CDN (Leaflet, qrcodejs, SheetJS) yang dimuat saat dibutuhkan. Pencarian lokasi memakai Nominatim (OpenStreetMap).

@@ -11,7 +11,7 @@ window.AG_ORGANIZER = (api) => {
     evStatus, evDate, hasAddon, gameAddons, togglePop, closePop, viewEl,
   } = api;
 
-  const PUBLIC_BASE = "https://ticketing-system.chameleon.co.id"; // domain halaman pendaftaran publik /e/:slug
+  const PUBLIC_BASE = "https://tiketo.id"; // domain halaman pendaftaran publik /e/:slug
   const LIB = {
     leafletJs: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
     leafletCss: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
@@ -94,7 +94,7 @@ window.AG_ORGANIZER = (api) => {
           const gain = Object.entries(p.ent).filter(([k, v]) => v && !cur.ent[k]).map(([k]) => ({ canCustomForm: "Form Builder", canScanQR: "Scanner QR", canFaceCheckin: "Face Check-In", canExportExcel: "Ekspor Excel" }[k]));
           return `<label class="planopt"><input type="radio" name="plan" value="${p.tier}"${p === rec ? " checked" : ""} required><span class="planopt__b"><span class="planopt__h"><b>${esc(p.name)}</b>${p === rec ? `<span class="chip chip--ok">Disarankan</span>` : ""}</span><span class="planopt__p">${rp(p.price)}</span><small>${fmt.format(p.cap)} peserta/event · ${p.events >= 999 ? "event tak terbatas" : p.events + " event"}</small>${gain.length ? `<small class="gain">${icon("i-plus")}${gain.join(", ")}</small>` : ""}</span></label>`;
         }).join("")}</fieldset>` +
-        `<div class="split2"><div class="stack-s"><div class="amt"><span>Total transfer</span><b id="upTotal">${rp(rec.price)}</b></div><p class="hint">Transfer ke rekening PT Antigravity Karya Global sesuai invoice, lalu unggah buktinya di sini. Paket aktif otomatis setelah Superadmin memverifikasi.</p>` +
+        `<div class="split2"><div class="stack-s"><div class="amt"><span>Total transfer</span><b id="upTotal">${rp(rec.price)}</b></div><p class="hint">Transfer ke ${S.platform.banks.map((b) => `${esc(b.bank)} <span class="mono">${esc(b.no)}</span>`).join(" atau ")} a.n. ${esc(S.platform.banks[0] ? S.platform.banks[0].holder : "")} sesuai invoice, lalu unggah buktinya di sini. Paket aktif otomatis setelah Superadmin memverifikasi.</p>` +
         `<div class="field"><label for="upNote">Catatan untuk tim finance (opsional)</label><input class="in" id="upNote" name="note" maxlength="120" placeholder="Contoh: transfer dari rekening a.n. bendahara"></div></div><div>${uploaderHtml("upProof")}</div></div>`,
       onOpen(form) {
         getFile = bindUploader(form, "upProof");
@@ -169,7 +169,7 @@ window.AG_ORGANIZER = (api) => {
       const used = o.events.length, full = pl.events < 999 && used >= pl.events;
       crumb("Kelola Event", "Event Saya");
       const usage = `<section class="card usage"><div class="usage__l"><span class="chip">${esc(pl.tier)}</span><div><b>${esc(pl.name)}</b><span>${pl.events >= 999 ? `${used} event · tidak terbatas` : `${used} dari ${pl.events} event terpakai`} · maks ${fmt.format(pl.cap)} peserta/event</span></div></div>` +
-        (pl.events < 999 ? `<div class="meter usage__m" style="--c:${full ? "#f59e0b" : "var(--blue)"}"><i style="--w:${Math.min(100, Math.round((used / pl.events) * 100))}%"></i></div>` : "") +
+        (pl.events < 999 ? `<div class="meter usage__m" style="--c:${full ? "#f59e0b" : "var(--accent)"}"><i style="--w:${Math.min(100, Math.round((used / pl.events) * 100))}%"></i></div>` : "") +
         `<div class="usage__r"><button class="btn btn--line btn--sm" type="button" data-buy="">${icon("i-plus")}Beli add-on</button><button class="btn btn--soft" type="button" data-upgrade="">${icon("i-trend")}Upgrade paket</button></div></section>`;
       if (!o.events.length) {
         el.innerHTML = head("Event saya", "Semua event milik organisasi Anda.") + pendingBanner() + usage +
@@ -187,7 +187,7 @@ window.AG_ORGANIZER = (api) => {
           `<div class="evrow__main"><div class="row"><h3><a href="#events/${ev.id}">${esc(ev.name)}</a></h3><span class="chip ${st[1]}">${st[0]}</span>${isCur ? `<span class="chip chip--mute">Event aktif</span>` : ""}</div>` +
           `<div class="evrow__meta"><span>${icon("i-clock")}${evDT(ev.start)}</span><span>${icon("i-pin")}${ev.venue ? esc(ev.venue) : `<em class="muted">Lokasi belum diatur</em>`}</span><span class="mono">${icon("i-link")}/e/${esc(ev.slug)}</span></div>` +
           (ev.published ? "" : `<div class="ready"><span>Siap terbit ${done}/4</span><i class="ready__bar"><i style="width:${done * 25}%"></i></i>${rd.map(([l, ok]) => `<span class="ready__i${ok ? " ok" : ""}">${icon(ok ? "i-check" : "i-plus")}${l}</span>`).join("")}</div>`) + `</div>` +
-          `<div class="evrow__cap"><div class="row" style="justify-content:space-between"><span class="muted">Terdaftar</span><b class="num">${fmt.format(n)} / ${fmt.format(ev.cap)}</b></div><div class="meter" style="--c:${pct >= 90 ? "#f59e0b" : "var(--blue)"}"><i style="--w:${pct}%"></i></div><span class="muted">${pct}% kapasitas${pct >= 90 ? " · hampir penuh" : ""}</span></div>` +
+          `<div class="evrow__cap"><div class="row" style="justify-content:space-between"><span class="muted">Terdaftar</span><b class="num">${fmt.format(n)} / ${fmt.format(ev.cap)}</b></div><div class="meter" style="--c:${pct >= 90 ? "#f59e0b" : "var(--accent)"}"><i style="--w:${pct}%"></i></div><span class="muted">${pct}% kapasitas${pct >= 90 ? " · hampir penuh" : ""}</span></div>` +
           `<div class="evrow__act"><a class="btn btn--line btn--sm" href="#events/${ev.id}">${icon("i-edit")}Kelola</a><button class="btn btn--line btn--sm" type="button" data-qr="${ev.id}">${icon("i-qr")}QR</button><button class="icon-btn" type="button" data-att="${ev.id}" aria-label="Peserta ${esc(ev.name)}" title="Lihat peserta">${icon("i-users", "ic")}</button></div></article>`;
       }).join("");
       el.innerHTML = head("Event saya", "Kelola jadwal, kapasitas, lokasi, dan publikasi event. Event aktif dipakai di Form Builder, Peserta, Scanner, dan Games.",
@@ -319,7 +319,7 @@ window.AG_ORGANIZER = (api) => {
       box.innerHTML = "";
       const m = L.map(box, { zoomControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, attributionControl: true }).setView([lat, lng], 15);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(m);
-      L.circleMarker([lat, lng], { radius: 9, color: "#fff", weight: 3, fillColor: "#1366f0", fillOpacity: 1 }).addTo(m);
+      L.circleMarker([lat, lng], { radius: 9, color: "#fff", weight: 3, fillColor: "#5405f3", fillOpacity: 1 }).addTo(m);
     } catch { box.innerHTML = `<div class="mapbox__empty">${icon("i-pin", "ic")}<span class="mono">${lat.toFixed(5)}, ${lng.toFixed(5)}</span><small>Peta tidak bisa dimuat (offline?). Koordinat tetap tersimpan.</small></div>`; }
   }
   function locationModal(ev, done) {
@@ -387,7 +387,7 @@ window.AG_ORGANIZER = (api) => {
           await loadScript(LIB.qr);
           if (!form.isConnected) return;
           const box = $("#qrCode", form); box.innerHTML = "";
-          new window.QRCode(box, { text: url, width: 220, height: 220, colorDark: "#0a1a33", colorLight: "#ffffff", correctLevel: window.QRCode.CorrectLevel.M });
+          new window.QRCode(box, { text: url, width: 220, height: 220, colorDark: "#08143e", colorLight: "#ffffff", correctLevel: window.QRCode.CorrectLevel.M });
         } catch { if (form.isConnected) $("#qrCode", form).innerHTML = `<span class="hint">QR tidak bisa dibuat (library gagal dimuat). Salin tautannya saja.</span>`; }
       },
       onSubmit(fd, form) {
@@ -1022,7 +1022,7 @@ window.AG_ORGANIZER = (api) => {
         `<div class="kpi"><div class="kpi__l">${icon("i-gate")}Gerbang aktif</div><div class="kpi__v num">${byGate.filter((g) => g[1]).length} <small>/ ${GATES.length}</small></div><div class="kpi__d">ada scan masuk</div></div></section>` +
         `<div class="cols" style="margin-top:20px"><section class="card pad"><div class="pad__h"><div><h3>Arus per 15 menit</h3><p>Jam masuk peserta (WIB)</p></div></div>` +
         (keys.length ? `<div class="flow" role="img" aria-label="Grafik arus check-in per 15 menit">${keys.map((k) => `<div class="flow__c" title="${k} · ${buckets[k]} check-in"><b class="num">${buckets[k]}</b><i style="height:${Math.max(4, (buckets[k] / max) * 100)}%"></i><span>${k}</span></div>`).join("")}</div>` : `<div class="emptyst">${icon("i-chart", "ic")}<b>Belum ada check-in</b><span>Grafik terisi begitu scan pertama masuk.</span></div>`) +
-        `<div class="sec" style="margin:22px 0 10px">Per gerbang</div><div class="tiers">${byGate.map(([g, n]) => `<div class="tierrow"><div class="tierrow__h" style="--c:var(--blue)"><i></i>${esc(g)}<span>${n} masuk</span></div><div class="meter"><i style="--w:${inn ? Math.round((n / inn) * 100) : 0}%"></i></div></div>`).join("")}</div></section>` +
+        `<div class="sec" style="margin:22px 0 10px">Per gerbang</div><div class="tiers">${byGate.map(([g, n]) => `<div class="tierrow"><div class="tierrow__h" style="--c:var(--accent)"><i></i>${esc(g)}<span>${n} masuk</span></div><div class="meter"><i style="--w:${inn ? Math.round((n / inn) * 100) : 0}%"></i></div></div>`).join("")}</div></section>` +
         `<section class="card pad"><div class="pad__h"><div><h3>Aliran langsung</h3><p>Scan terbaru dari semua perangkat</p></div></div>${feed.length ? `<ul class="feed" id="rdFeed">${feed.map(({ a, c }, i) => `<li class="${i === 0 && el.dataset.top && el.dataset.top !== a.code ? "is-new" : ""}"><span class="feed__ic">${icon({ GUN: "i-barcode", FACE: "i-face", MANUAL: "i-edit" }[c.mode] || "i-camera")}</span><div><b>${esc(a.name)}</b><small>${a.cat} · ${esc(c.gate)}</small></div><time>${hhmm(c.at)}</time></li>`).join("")}</ul>` : `<div class="emptyst">${icon("i-radio", "ic")}<b>Menunggu scan pertama</b></div>`}</section></div>`;
       el.dataset.top = feed[0] ? feed[0].a.code : "";
       if (radarOff) radarOff();

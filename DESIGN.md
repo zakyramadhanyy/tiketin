@@ -130,27 +130,27 @@ Depth is real 3D (CSS `perspective`, `preserve-3d`, `translateZ`), never a drop-
 - **Tilt**: cards tilt at most 3–4deg toward a mouse pointer. Not on touch, never on forms.
 - **Gating**: everything above sits behind `.motion`, which `motion.js` sets unless `prefers-reduced-motion: reduce`. Without it the page is flat, static and complete.
 
-### CMS console (cms.html)
+### CMS console (cms.html): Tiketo Ops
 
-`cms.html` is a redesign of the real Antigravity CMS superadmin portal (admin-ticketing-system.chameleon.co.id): eight hash-routed pages (Overview & KPI, Kelola Harga & Paket, Modul & Add-on, Status & Kendala Sistem, Log Audit Platform, Direktori Tenant, Antrean Mutasi, plus SMTP & Email; the old Scan QR page moved to the Organizer role as the Scanner hub). Data is copied from the live portal as read on 12 Nov 2026; the only invented rows are two sample tickets (TK-2026-0002/0003) so the 67% check-in rate stays consistent. Actions (verify or reject a payment, edit plans, toggle modules, tenant access, diagnostics, scan) mutate in-memory state and append to the audit log. Replace the `DATA` block with API calls for live data.
+Redesigned 14 Dec 2026. Features and page structure follow the live admin at admin.tiketo.id (Superadmin menu: MENU, ORGANIZER, TRANSACTION, KEAMANAN & AUDIT, PENGATURAN); the look is Tiketo's own and replaces the old blue floating-frame clone. Operate mode: the tool disappears into the task, and brand lives in the sidebar, the action color and the status dots.
 
-The CMS inherits the landing world and adds Operate-mode rules:
-
-- **Frame**: a white 24px app frame floats on the sky wash (`#cfe4fa → #f3f7fd`); a white sidebar (280px, collapses to 76px with icon centers fixed at x=38px) sits beside a `blue-tint` canvas of white 16px cards.
-- **Active state**: `blue-soft` fill, `blue-ink` text and a 4px blue edge marker. Only the page nav carries it; the current event is shown by weight alone.
-- **Numbers**: tabular figures, 2.125rem/800 in a single joined KPI strip with 1px dividers. Deltas are green up / orange down, always with an arrow and text.
-- **Charts**: two series only, blue (`#5b9bff → #1366f0`) and sky (`#c3e2fb → #78baf3`); the active column gets a `blue-tint` plate and a tooltip; the line chart opens with its latest tooltip shown.
-- **Status chips**: Menunggu = warn, Disetujui = blue, Tiket terkirim = neutral, Check-in = ok. Category chips: Regular neutral, VIP blue, VVIP ink.
-- **Motion**: sliding indicators for the period control and tabs, count-up numbers, bars that grow, a line that draws, popovers that scale in. Everything yields to `prefers-reduced-motion`.
-- **Data**: all figures are demo data labelled "Data contoh". Replace the `DATA CONTOH` block in the script with API data.
+- **Frame**: full-bleed, no floating card. Navy sidebar (`#08143e`, 280px, collapses to 76px) beside a neutral lavender canvas (`#f7f6fb`) of white 16px cards. Header is white, 64px, with a 1px `#e8e6f1` hairline.
+- **Sidebar**: Tiketo ticket mark + "Tıketo" wordmark (mint dot on the i) + `CMS`. Group labels `#8c93b8` at 0.65rem/800, items `#c9cde3`. Active item is a filled violet pill (`#5405f3`, white text, no edge marker). Counts sit in translucent white badges; pending work (Antrean Mutasi) uses amber `#ffd9a8` on `#6b2e00`. Role chip and live dots are mint (`#2de696` / `#70f9ab`).
+- **Color roles**: violet `#5405f3` for primary buttons, selection, segmented thumbs and focus; `accent-soft #f1eaff` + `accent-ink #4704d3` for neutral chips; mint-ink `#0a6a44` on `#e2fbef` for success; `#a8420a` on `#fff0e3` for pending/warn; `#b42318` on `#fde8e8` for rejected/suspended. Status chips always carry text.
+- **Surfaces**: one card shadow (`0 1px 2px rgb(8 20 62/.05), 0 10px 28px -16px rgb(8 20 62/.18)`), no borders on cards. Table heads `#f4f2fa`, uppercase 0.6875rem/800. Inner rows (read-only settings, bank rows, assets) use the canvas tint, never a nested card.
+- **Login**: navy field with one violet glow at the top right; white card, violet submit.
+- **Motion**: unchanged from the previous console: sliding segment thumbs, count-up KPIs, 260ms skeleton on first visit, toasts on a navy pill (mint check icon). All yields to `prefers-reduced-motion`.
+- **Scanner kiosk (`scan.html`)** shares the violet action color. **Stage screen (`screen.html`)** is untouched: attendee-facing, its own dark sky world.
 
 ### CMS per role (cms.html + cms-organizer.js + cms-data.js) and field surfaces
 
 The CMS is one shell with a login screen; the role of the signed-in account decides the menu (see `CMS_ROLE_MAP.md`). Shared rules added for the role build:
 
-- **Paywall / locked state**: a locked feature stays visible and navigable (amber `#fff3df` lock chip in the nav, tab, or mode card) and opens a lock panel that says what is missing, which plans or add-ons unlock it, and one primary CTA (upgrade or buy add-on). Never hide a paid feature silently, never disable it without an explanation.
-- **Guard UI**: toasts come in four kinds (success green, error red, warning amber, info blue icon on the ink pill); destructive or session-ending actions use the confirm dialog with a red alert tile; editors (event editor, form builder) mark unsaved state (amber dot + sticky ink save bar) and intercept navigation with a three-way dialog (stay / discard / save and continue).
+- **Paywall / locked state**: a locked feature stays visible and navigable (amber lock chip in the nav, tab, or mode card) and opens a lock panel that says what is missing, which plans or add-ons unlock it, and one primary CTA (upgrade or buy add-on). Never hide a paid feature silently, never disable it without an explanation.
+- **Guard UI**: toasts come in four kinds (success mint, error red, warning amber, info violet icon on the navy pill); destructive or session-ending actions use the confirm dialog with a red alert tile; editors (event editor, form builder) mark unsaved state (amber dot + sticky ink save bar) and intercept navigation with a three-way dialog (stay / discard / save and continue).
 - **Loading and empty**: the first visit to a page shows a shimmer skeleton for ~260ms; every list has an empty state that names the next step.
+- **Support mode**: a Superadmin can enter an organizer's CMS from Direktori Event or tenant Detail. The header swaps the session pill for a navy bar ("Mode dukungan · tenant") with a white "Kembali ke Superadmin" button; entry and exit are audited.
+- **Platform announcements**: published from Pengumuman Platform, shown as a dismissible banner at the top of every organizer page (INFO violet, WARNING amber, MAINTENANCE red).
 - **Scanner kiosk (`scan.html`)**: Operate mode outdoors. Light high-contrast surfaces, 56–60px targets, full-bleed result panel in solid ok `#05603f` / warn `#8a3a00` / bad `#9b1c1c` with the verdict in 2–3.5rem type, plus sound and vibration.
 - **Stage screen (`screen.html`)**: projector in a dim hall, so it is the only dark surface: the landing's deep sky (`#1a5cc4 → #0b3f9e → #071f52`) with display type up to 6rem. Quiz answer tiles keep four fixed hues (red, blue, amber, green) because players match them by colour from their phones.
 
