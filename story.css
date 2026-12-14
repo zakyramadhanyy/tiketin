@@ -1,0 +1,185 @@
+/* Tiketo scroll story — the landing hero on desktop.
+   A 1036px-tall design that scales to the space under the site header
+   (story.js sets `zoom`) and widens past 1440 to fill the viewport (`--dw`). The stage is sticky; the page scrolls 2600 design px
+   of story underneath it. Every class and id is prefixed `st-` so nothing
+   collides with styles.css. Under 1024px wide or 620px tall the design would be
+   too small to read, so the regular `.hero` shows instead. */
+
+.tks { display: none; }
+@media (min-width: 1024px) and (min-height: 620px) {
+  .tks { display: block; }
+  .tks ~ .hero { display: none; }
+}
+
+.tks {
+  --violet-50: #F4EFFF; --violet-100: #E9E0FF; --violet-300: #B08EFF; --violet-400: #8446FA;
+  --violet-500: #5405F3; --violet-600: #4704D3; --violet-700: #3A03AD; --violet-800: #2B0287; --violet-900: #1D0161;
+  --mint: #2DE696; --mint-bright: #70F9AB; --mint-ink: #0A6A44;
+  --navy: #08143E; --navy-2: #39436A; --navy-3: #5A6386;
+  --coral: #D6304A; --coral-ink: #AE1F37; --coral-50: #FFEAEE;
+  --lav: #F6F4FF; --line: #E6E2F5;
+  position: relative; width: 100%; overflow-x: clip; background: #fff;
+}
+.tks *, .tks *::before, .tks *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.tks a { color: inherit; text-decoration: none; }
+.tks button { font: inherit; color: inherit; background: none; border: 0; text-align: left; cursor: pointer; }
+.tks :focus-visible { outline: none; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--violet-400); border-radius: 10px; }
+.tks .st-hero :focus-visible { box-shadow: 0 0 0 3px var(--navy), 0 0 0 6px var(--mint-bright); }
+.tks ::selection { background: var(--violet-500); color: #fff; }
+
+.tks-body {
+  position: relative; width: var(--dw, 1440px); height: 3636px; margin: 0 auto;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  color: var(--navy); -webkit-font-smoothing: antialiased; letter-spacing: -.01em;
+}
+.tks .st-stage { position: sticky; top: var(--st, 0px); width: var(--dw, 1440px); height: 1036px; overflow: hidden; }
+.tks svg.st-i { width: 1em; height: 1em; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tks .st-mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+
+/* ── Hero ───────────────────────────────────────────────── */
+.tks .st-hero { position: absolute; left: 0; right: 0; top: 16px; height: 1000px; border-radius: 38px; overflow: hidden; background: var(--violet-700); z-index: 2; color: #fff; }
+.tks .st-scene { position: absolute; inset: 0 auto auto 0; width: 100%; height: 1000px; transform-origin: 50% 100%; }
+
+/* Stage sky: violet dome, light rays from above, a lit horizon behind the crowd */
+.tks .st-sky {
+  position: absolute; left: 0; right: 0; top: 0; height: 1001px; pointer-events: none;
+  background:
+    radial-gradient(42% 30% at 50% 86%, rgb(176 142 255 / .95), transparent 72%),
+    radial-gradient(70% 40% at 50% 92%, rgb(112 249 171 / .22), transparent 70%),
+    radial-gradient(55% 45% at 80% 22%, rgb(132 70 250 / .55), transparent 70%),
+    linear-gradient(180deg, #5405F3 0%, #4704D3 48%, #6A24F7 78%, #8446FA 100%);
+}
+.tks .st-sky::before {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-conic-gradient(from 150deg at 50% -12%, rgb(255 255 255 / .075) 0 6deg, transparent 6deg 14deg);
+  -webkit-mask: linear-gradient(#000, #000 40%, transparent 85%);
+          mask: linear-gradient(#000, #000 40%, transparent 85%);
+}
+.tks .st-sky::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    conic-gradient(from 148deg at 8% -4%, transparent 0 4deg, rgb(112 249 171 / .16) 9deg, transparent 15deg),
+    conic-gradient(from 197deg at 92% -4%, transparent 0 4deg, rgb(112 249 171 / .16) 9deg, transparent 15deg);
+  -webkit-mask: linear-gradient(#000 20%, transparent 90%);
+          mask: linear-gradient(#000 20%, transparent 90%);
+}
+.tks .st-crowd { position: absolute; left: 50%; margin-left: -1500px; top: 600px; width: 3000px; height: 401px; z-index: 3; pointer-events: none; overflow: visible; }
+
+.tks .st-cta:hover { background: #1FCB80; }
+
+/* Headline block */
+.tks .st-badge { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; top: 127px; height: 32px; padding: 0 12px; display: flex; align-items: center; gap: 7px; background: #fff; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--navy); white-space: nowrap; z-index: 4; }
+.tks .st-badge .st-mk { width: 18px; height: 18px; background: var(--mint); color: var(--navy); display: grid; place-items: center; border-radius: 5px; font-size: 12px; }
+.tks .st-badge .st-mono { font-size: 11.5px; color: var(--violet-600); font-weight: 600; }
+.tks .st-h1 { position: absolute; left: 0; right: 0; top: 186px; text-align: center; font-size: 74px; line-height: 80px; font-weight: 800; letter-spacing: -.035em; color: #fff; z-index: 4; }
+.tks .st-h1 > span, .tks .st-h2 > span { display: block; }
+.tks .st-h1 em { font-style: normal; color: var(--mint-bright); }
+.tks .st-cta { position: absolute; left: 0; right: 0; margin: 0 auto; top: 448px; width: 200px; height: 58px; border-radius: 999px; background: var(--mint); color: var(--navy); display: grid; place-items: center; font-size: 16px; font-weight: 800; z-index: 4; box-shadow: 0 12px 28px -10px rgb(45 230 150 / .75); transition: background .2s; }
+.tks .st-h2 { position: absolute; left: 0; right: 0; bottom: calc(40px / var(--z, 1)); text-align: center; font-size: calc(var(--fs-h2) / var(--z, 1)); line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: #fff; z-index: 4; opacity: 0; }
+
+/* Dashboard card (rises out of the crowd) */
+.tks .st-crm { position: absolute; left: calc(50% - 343px); top: 629px; transform-origin: 50% 0; width: 686px; height: 380px; border-radius: 27px; background: rgb(246 244 255 / .97); color: var(--navy); z-index: 2; box-shadow: 0 30px 60px -30px rgb(29 1 97 / .7); }
+.tks .st-who { position: absolute; left: 27px; top: 26px; height: 40px; border-radius: 22px; background: #fff; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 9px; }
+.tks .st-who svg { width: 30px; height: 24px; }
+.tks .st-who b { display: block; font-size: 10px; font-weight: 800; line-height: 1.2; }
+.tks .st-who small { display: block; font-size: 8.5px; color: var(--navy-3); line-height: 1.2; }
+.tks .st-board { position: absolute; right: 42px; top: 38px; display: flex; align-items: center; gap: 7px; font-size: 24px; font-weight: 800; letter-spacing: -.03em; }
+.tks .st-board em { font-style: normal; font-weight: 600; color: #A9A3C4; }
+.tks .st-board svg { width: 14px; height: 14px; color: var(--violet-500); }
+.tks .st-sc { position: absolute; background: #fff; border-radius: 12px; }
+.tks .st-s1 { left: 27px; top: 98px; width: 235px; height: 97px; }
+.tks .st-s2 { left: 27px; top: 199px; width: 235px; height: 140px; }
+.tks .st-sc .st-lb { position: absolute; left: 11px; top: 11px; font-size: 11px; font-weight: 600; color: var(--navy-3); }
+.tks .st-sc .st-ct { position: absolute; right: 11px; top: 11px; font-size: 11px; font-weight: 700; color: var(--violet-500); font-variant-numeric: tabular-nums; }
+.tks .st-num { position: absolute; top: 44px; font-size: 22px; font-weight: 800; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.tks .st-num small { display: block; font-size: 8.5px; font-weight: 600; letter-spacing: 0; margin-top: 5px; color: var(--navy-3); }
+.tks .st-n1 { left: 11px; color: var(--mint-ink); }
+.tks .st-n2 { left: 92px; color: var(--navy); }
+.tks .st-n3 { left: 174px; color: var(--coral-ink); }
+.tks .st-big { position: absolute; left: 11px; top: 36px; font-size: 34px; font-weight: 800; color: var(--violet-500); letter-spacing: -.04em; }
+.tks .st-spark { position: absolute; left: 11px; right: 11px; bottom: 12px; height: 42px; display: flex; align-items: flex-end; gap: 5px; }
+.tks .st-spark i { flex: 1; height: var(--h); border-radius: 3px 3px 1px 1px; background: linear-gradient(var(--violet-400), var(--violet-500)); }
+.tks .st-spark i:nth-child(5) { background: linear-gradient(var(--mint-bright), var(--mint)); }
+.tks .st-avs { position: absolute; left: 276px; top: 98px; width: 57px; height: 240px; background: #fff; border-radius: 12px; }
+.tks .st-avs i { position: absolute; left: 16px; width: 25px; height: 25px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 800; font-style: normal; color: #fff; }
+.tks .st-avs span { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 7.5px; font-weight: 600; color: var(--navy-3); line-height: 1.2; }
+.tks .st-chat { position: absolute; left: 344px; top: 98px; width: 299px; height: 240px; background: #fff; border-radius: 12px; }
+
+/* Messages, lookups and results (shared by the card and the glass panel) */
+.tks .st-msg { position: absolute; background: var(--lav); border-radius: 9px; padding: 9px 11px; }
+.tks .st-msg .st-t { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 800; }
+.tks .st-msg .st-t span { font-weight: 500; color: var(--navy-3); font-size: 8px; }
+.tks .st-msg .st-t svg { margin-left: auto; width: 12px; height: 12px; color: var(--violet-400); }
+.tks .st-msg p { font-size: 10px; margin-top: 5px; color: var(--navy-2); }
+.tks .st-msg p b { font-weight: 700; color: var(--violet-500); }
+.tks .st-msg p .st-mono { font-size: 9.5px; color: var(--navy); }
+.tks .st-lookup { position: absolute; display: flex; align-items: center; gap: 5px; height: 20px; padding: 0 8px; border-radius: 10px; background: var(--violet-50); color: var(--violet-600); font-size: 8.5px; font-weight: 600; white-space: nowrap; }
+.tks .st-lookup svg { width: 9px; height: 9px; color: var(--violet-400); stroke-width: 3; }
+.tks .st-found { position: absolute; font-size: 10px; color: var(--navy-2); background: #fff; border-radius: 9px; padding: 9px 11px; line-height: 1.4; box-shadow: 0 0 0 1px var(--line); }
+.tks .st-found p { overflow: hidden; }
+.tks .st-found p + p { margin-top: 12px; }
+.tks .st-found .st-ok, .tks .st-found .st-bad { display: flex; align-items: center; gap: 6px; font-weight: 800; }
+.tks .st-found .st-ok { color: var(--mint-ink); }
+.tks .st-found .st-bad { color: var(--coral-ink); }
+.tks .st-found .st-ok svg, .tks .st-found .st-bad svg { width: 14px; height: 14px; padding: 2px; border-radius: 50%; stroke-width: 3; color: #fff; }
+.tks .st-found .st-ok svg { background: var(--mint-ink); }
+.tks .st-found .st-bad svg { background: var(--coral); }
+
+.tks .st-cur { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; opacity: 0; }
+.tks .st-cur svg { width: 16px; height: 16px; display: block; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .18)); }
+.tks .st-cur span { position: absolute; left: 13px; top: 13px; height: 19px; padding: 0 8px; border-radius: 6px; background: var(--violet-500); color: #fff; font-size: 9.5px; font-weight: 700; display: flex; align-items: center; white-space: nowrap; }
+
+.tks .st-hint { position: absolute; left: 0; right: 0; margin: 0 auto; top: 930px; width: 22px; height: 34px; border: 2px solid rgb(255 255 255 / .9); border-radius: 12px; z-index: 5; opacity: 0; }
+.tks .st-hint i { position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: #fff; animation: st-wheel 1.6s cubic-bezier(.5, 0, .3, 1) infinite; }
+@keyframes st-wheel { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: 1; } 70% { transform: translateY(9px); opacity: 0; } 100% { opacity: 0; } }
+.tks.st-still .st-hint i { animation: none; opacity: 1; }
+
+/* ── Panel: tabs + copy ─────────────────────────────────── */
+.tks .st-panel { position: absolute; left: 0; top: 415px; width: calc((100% - 14px) / 2); height: 601px; border-radius: 34px; background: var(--lav); z-index: 1; opacity: 0; }
+.tks .st-tabs { position: absolute; left: 0; right: 0; top: 0; height: 104px; border-bottom: 1.5px solid var(--line); }
+/* Four equal columns; each tab and its progress bar share column --i */
+.tks .st-tab { position: absolute; top: 32px; left: calc(var(--i) * 25% + 36px); }
+.tks .st-tab b { display: block; font-size: 16px; font-weight: 800; color: var(--navy); transition: color .25s; }
+.tks .st-tab small { display: block; margin-top: 6px; font-size: 12px; font-weight: 500; color: var(--navy-3); white-space: nowrap; }
+.tks .st-tab.st-off b { color: #9C97B5; }
+.tks .st-tab:hover b { color: var(--violet-500); }
+.tks .st-bar { position: absolute; bottom: -1.5px; height: 3px; overflow: hidden; left: calc(var(--i) * 25%); width: 25%; }
+.tks .st-bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--violet-500); }
+.tks .st-copy { position: absolute; left: 36px; right: 36px; bottom: 44px; }
+.tks .st-copy h3 { font-size: calc(var(--fs-h2) / var(--z, 1)); line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--navy); }
+.tks .st-copy p { margin-top: 26px; max-width: 30em; font-size: 20px; line-height: 31px; color: var(--navy-2); letter-spacing: -.005em; text-wrap: pretty; }
+.tks .st-copy a { margin-top: 36px; height: 64px; padding: 0 34px; border-radius: 999px; background: var(--violet-500); color: #fff; display: inline-grid; place-items: center; font-size: 17px; font-weight: 700; white-space: nowrap; box-shadow: 0 10px 24px -10px rgb(84 5 243 / .6); transition: background .2s; }
+.tks .st-copy a:hover { background: var(--violet-600); }
+
+/* ── Picture: venue scene ───────────────────────────────── */
+.tks .st-pic { position: absolute; left: calc(50% + 7px); top: 415px; width: calc((100% - 14px) / 2); height: 601px; border-radius: 38px; overflow: hidden; z-index: 1; background: var(--violet-700); opacity: 0; }
+.tks .st-venue, .tks .st-venuefg { position: absolute; transform-origin: 50% 100%; }
+.tks .st-venue {
+  left: 0; right: 0; top: 0; height: 601px;
+  background:
+    radial-gradient(48% 30% at 50% 88%, rgb(176 142 255 / .95), transparent 72%),
+    radial-gradient(70% 40% at 50% 96%, rgb(112 249 171 / .25), transparent 70%),
+    repeating-conic-gradient(from 150deg at 50% -10%, rgb(255 255 255 / .07) 0 6deg, transparent 6deg 14deg),
+    linear-gradient(180deg, #4704D3 0%, #5405F3 50%, #8446FA 100%);
+}
+.tks .st-venuefg { left: 50%; margin-left: -800px; width: 1600px; top: 300px; height: 301px; z-index: 3; pointer-events: none; overflow: visible; }
+.tks .st-note { position: absolute; right: 22px; bottom: 20px; z-index: 4; height: 24px; padding: 0 10px; border-radius: 999px; background: rgb(255 255 255 / .16); color: #fff; font-size: 10.5px; font-weight: 600; display: grid; place-items: center; backdrop-filter: blur(6px); }
+
+.tks .st-glass { position: absolute; left: calc(50% - 175px); top: 85px; width: 351px; height: 345px; border-radius: 24px; background: rgb(246 244 255 / .86); backdrop-filter: blur(14px); z-index: 2; box-shadow: 0 30px 60px -30px rgb(29 1 97 / .7); }
+.tks .st-ch { position: absolute; left: 20px; top: 23px; height: 41px; padding: 0 7px; display: flex; align-items: center; gap: 6px; background: #fff; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); }
+.tks .st-ch span { width: 28px; height: 26px; border-radius: 7px; display: grid; place-items: center; font-size: 10px; font-weight: 800; color: var(--navy-2); font-variant-numeric: tabular-nums; }
+.tks .st-ch span.st-on { background: var(--violet-500); color: #fff; }
+.tks .st-ch small { margin-left: 6px; padding-right: 4px; font-size: 9px; font-weight: 600; color: var(--navy-3); }
+.tks .st-gav { position: absolute; left: 22px; top: 89px; width: 31px; height: 31px; border-radius: 50%; background: var(--violet-400); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 800; box-shadow: 0 0 0 2px #fff; }
+.tks .st-gav::after { content: ""; position: absolute; right: -1px; top: 1px; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 1.5px #fff; }
+
+.tks .st-ints { position: absolute; left: calc(50% - 208px); top: 92px; width: 416px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; z-index: 2; }
+.tks .st-int { height: 68px; border-radius: 12px; background: rgb(255 255 255 / .95); display: flex; align-items: center; gap: 12px; padding: 0 13px; box-shadow: 0 10px 24px -14px rgb(29 1 97 / .5); }
+.tks .st-int .st-ic { width: 40px; height: 40px; flex: none; border-radius: 10px; background: var(--violet-50); color: var(--violet-500); display: grid; place-items: center; font-size: 19px; }
+.tks .st-int b { display: block; font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; }
+.tks .st-int small { display: block; font-size: 11.5px; font-weight: 500; color: var(--navy-3); margin-top: 2px; }
+.tks .st-wire { position: absolute; left: calc(50% - 1px); top: 316px; width: 2px; height: 35px; background: linear-gradient(var(--violet-300), var(--mint)); z-index: 2; transform-origin: 50% 0; }
+.tks .st-ai { position: absolute; left: calc(50% - 110px); top: 351px; width: 220px; height: 53px; border-radius: 14px; padding: 2px; background: linear-gradient(90deg, var(--violet-300), var(--mint)); z-index: 2; }
+.tks .st-ai div { height: 100%; border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.tks .st-ai .st-cl { width: 30px; height: 30px; display: grid; place-items: center; font-size: 17px; border-radius: 9px; background: var(--mint); color: var(--navy); }
+.tks .st-ai b { font-size: 13px; font-weight: 800; letter-spacing: -.02em; }

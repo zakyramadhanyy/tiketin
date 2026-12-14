@@ -41,7 +41,7 @@ Brand name stays "Antigravity" (Ticketing Platform), company PT Antigravity Kary
 
 ## Evidence on Hand
 
-Sample e-ticket for "Nusantara Summit 2026" (demo data). Stated reliability figure 99.98%. Contact: support@platform.id, WhatsApp +62 812-9876-5432, JCC Senayan, Jakarta. No customer logos, testimonials, or case studies exist; none may be fabricated.
+Sample e-ticket for "Nusantara Summit 2026" (demo data). Stated reliability figure 99.98%. Contact: support@platform.id, WhatsApp +62 858-1930-1116, JCC Senayan, Jakarta. No customer logos, testimonials, or case studies exist; none may be fabricated.
 
 ## Product Principles
 

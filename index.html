@@ -3,22 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Antigravity — Platform Manajemen Tiket Acara</title>
+  <title>Tiketo — Platform Manajemen Tiket Acara</title>
   <meta name="description" content="Platform tiket acara yang aman dan terintegrasi: formulir registrasi kustom, e-tiket QR instan, dan check-in cepat untuk event hingga 10.000+ peserta.">
-  <meta name="theme-color" content="#1a62cf">
+  <meta name="theme-color" content="#5405F3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231366f0'/%3E%3Cpath d='M9 22l7-14 7 14M11.8 17h8.4' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6 4 116 88'%3E%3Cg transform='rotate(-8 64 48)'%3E%3Cpath fill='%235405F3' d='M28 15H100A12 12 0 0 1 112 27V39A9 9 0 0 0 112 57V69A12 12 0 0 1 100 81H28A12 12 0 0 1 16 69V57A9 9 0 0 0 16 39V27A12 12 0 0 1 28 15Z'/%3E%3Ccircle cx='64' cy='48' r='24' fill='none' stroke='white' stroke-width='5'/%3E%3Cpath d='M56 17H72L64 31Z' fill='%232DE696'/%3E%3Ccircle cx='64' cy='48' r='6' fill='white'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="story.css">
 </head>
 <body>
 
-<!-- Icon + cloud sprite -->
+<!-- Icon sprite: rounded line icons, 2px stroke -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-
-  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M6 18.5l6-13 6 13M8.4 14h7.2"/></symbol>
   <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM20.5 14v.01M14 20.5h.01M17 20.5h4v-3.5"/></symbol>
   <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V6a3 3 0 0 1 3-3h2M16 3h2a3 3 0 0 1 3 3v2M21 16v2a3 3 0 0 1-3 3h-2M8 21H6a3 3 0 0 1-3-3v-2M7 12h10"/></symbol>
   <symbol id="i-form" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/></symbol>
@@ -27,11 +25,11 @@
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.7a3.5 3.5 0 0 1 0 6.6M18.2 14.5c2 .8 3.3 2.7 3.3 5.5"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 4h3.2l1.8 4.6-2.2 1.4a11 11 0 0 0 5.7 5.7l1.4-2.2 4.6 1.8v3.2a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3.5 6.2 2 2 0 0 1 5.5 4z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11.2a7 7 0 0 0-14 0C5 15 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5h3l1.8-2.5h6.4L17 8.5h3V19H4z"/><circle cx="12" cy="13.5" r="3.3"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1.2"/><path d="M5 12v8h14v-8M12 8v12M12 8C9.5 8 8 7 8 5.5S9.3 3 10.6 3C12.2 3 12 6 12 8zm0 0c2.5 0 4-1 4-2.5S14.7 3 13.4 3C11.8 3 12 6 12 8z"/></symbol>
   <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></symbol>
@@ -48,153 +46,531 @@
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
   <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0M12 16l3.5-5"/></symbol>
+  <symbol id="i-loader" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></symbol>
+
+  <!-- Tiketo mark: tilted ticket with prize wheel and mint pointer -->
+  <symbol id="logo-mark" viewBox="6 4 116 88">
+    <g transform="rotate(-8 64 48)">
+      <path fill="#5405F3" d="M28 15H100A12 12 0 0 1 112 27V39A9 9 0 0 0 112 57V69A12 12 0 0 1 100 81H28A12 12 0 0 1 16 69V57A9 9 0 0 0 16 39V27A12 12 0 0 1 28 15Z"/>
+      <g transform="translate(64 48)">
+        <circle r="25.5" fill="none" stroke="#fff" stroke-width="3.2"/>
+        <path fill="#70F9AB" d="M0 0L-10.5 -18.19A21 21 0 0 1 10.5 -18.19Z"/>
+        <path fill="#fff" d="M0 0L21 0A21 21 0 0 1 10.5 18.19Z"/>
+        <path fill="#fff" d="M0 0L-10.5 18.19A21 21 0 0 1 -21 0Z"/>
+        <circle r="4.6" fill="#fff" stroke="#5405F3" stroke-width="1.8"/>
+        <path d="M-8 -31H8L0 -16Z" fill="#2DE696" stroke="#5405F3" stroke-width="1.8" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </symbol>
 </svg>
 
 <a class="skip" href="#konten">Lewati ke konten</a>
 
-<!-- ───────── Navigation ───────── -->
+<!-- ───────── Header ───────── -->
 <header class="nav" id="nav">
-  <div class="nav__bar">
-    <a class="brand" href="#ringkasan" aria-label="Antigravity, ke atas">
-      <span class="brand__mark"><svg class="icon"><use href="#i-mark"/></svg></span>
-      Antigravity
+  <div class="wrap nav__bar">
+    <a class="logo" href="#ringkasan" aria-label="Tiketo, ke atas">
+      <svg class="logo__mark" viewBox="6 4 116 88" aria-hidden="true">
+        <g transform="rotate(-8 64 48)">
+          <path fill="#5405F3" d="M28 15H100A12 12 0 0 1 112 27V39A9 9 0 0 0 112 57V69A12 12 0 0 1 100 81H28A12 12 0 0 1 16 69V57A9 9 0 0 0 16 39V27A12 12 0 0 1 28 15Z"/>
+          <g transform="translate(64 48)">
+            <circle r="25.5" fill="none" stroke="#fff" stroke-width="3.2"/>
+            <g class="logo__wheel">
+              <circle r="21" fill="#5405F3"/>
+              <path fill="#70F9AB" d="M0 0L-10.5 -18.19A21 21 0 0 1 10.5 -18.19Z"/>
+              <path fill="#fff" d="M0 0L21 0A21 21 0 0 1 10.5 18.19Z"/>
+              <path fill="#fff" d="M0 0L-10.5 18.19A21 21 0 0 1 -21 0Z"/>
+              <circle r="4.6" fill="#fff" stroke="#5405F3" stroke-width="1.8"/>
+            </g>
+            <path class="logo__pin" d="M-8 -31H8L0 -16Z" fill="#2DE696" stroke="#5405F3" stroke-width="1.8" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </svg>
+      <span class="logo__word" aria-hidden="true">T<span class="logo__i">ı</span>keto</span>
     </a>
+
     <nav class="nav__links" aria-label="Utama">
-      <a href="#ringkasan">Platform</a>
-      <a href="#modul">Modul</a>
-      <a href="#alur">Alur Kerja</a>
+      <a href="#alur">Alur</a>
+      <a href="#fitur">Fitur</a>
       <a href="#biaya">Biaya</a>
+      <a href="#modul">Modul</a>
     </nav>
+
     <div class="nav__actions">
-      <a class="nav__cms" href="#" data-cms><svg class="icon icon--sm"><use href="#i-cms"/></svg>CMS Organizer</a>
+      <a class="nav__cms" href="#" data-cms hidden><svg class="icon icon--sm"><use href="#i-cms"/></svg>CMS Organizer</a>
+      <a class="btn btn--primary nav__cta" href="#" data-wa-register target="_blank" rel="noopener">Daftar Sekarang</a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Buka menu">
         <svg class="icon"><use href="#i-menu"/></svg>
       </button>
     </div>
   </div>
-  <div class="nav__panel" id="nav-panel">
-    <a href="#ringkasan">Platform</a>
-    <a href="#modul">Modul Interaktif</a>
-    <a href="#alur">Alur Registrasi &amp; Check-In</a>
-    <a href="#biaya">Estimasi Biaya</a>
-    <a href="#" data-cms>CMS Organizer</a>
+
+  <div class="menu" id="nav-panel">
+    <div class="wrap menu__inner">
+      <div class="menu__top">
+        <span class="logo logo--white" aria-hidden="true">
+          <svg class="logo__mark"><use href="#logo-mark"/></svg>
+          <span class="logo__word">T<span class="logo__i">ı</span>keto</span>
+        </span>
+        <button class="menu__close" type="button" aria-label="Tutup menu"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <nav class="menu__links" aria-label="Menu seluler">
+          <a href="#alur">Alur Registrasi &amp; Check-In</a>
+        <a href="#fitur">Fitur &amp; Keandalan</a>
+        <a href="#biaya">Estimasi Biaya</a>
+        <a href="#modul">Modul Interaktif</a>
+        <a href="#" data-cms hidden>CMS Organizer</a>
+      </nav>
+      <a class="btn btn--mint btn--lg" href="#" data-wa-register target="_blank" rel="noopener">Daftar Sekarang<svg class="icon icon--sm"><use href="#i-arrow"/></svg></a>
+    </div>
   </div>
 </header>
 
 <main id="konten">
 
 <!-- ───────── Hero ───────── -->
-<section class="hero" id="ringkasan" aria-labelledby="hero-title">
-  <div class="clouds clouds--back" aria-hidden="true"></div>
+<div id="ringkasan">
+<!-- Desktop: scroll story (story.css, story.js). Below 1024px the regular hero after it shows instead. -->
+<div class="tks" id="story">
+  <div class="tks-body" id="story-page">
+    <div class="st-stage">
 
-  <div class="wrap hero__copy">
-    <h1 id="hero-title">Manajemen Tiket Acara, dari Registrasi hingga Check-In</h1>
-    <p class="hero__sub">Peserta daftar lewat form, tiket QR langsung terkirim, dan petugas tinggal scan di pintu masuk.</p>
-    <div class="hero__cta">
-      <a class="btn btn--light" href="#biaya">Estimasi Biaya Paket</a>
-      <a class="btn btn--ghost" href="#alur">Lihat Alur Kerja</a>
-    </div>
-  </div>
+      <!-- ───────── Hero: violet stage sky, the crowd in front, the check-in dashboard rising between ───────── -->
+      <section class="st-hero" id="st-hero" aria-labelledby="st-h1">
+        <div class="st-scene" id="st-scene">
+          <div class="st-sky" aria-hidden="true"></div>
 
-  <div class="hero__stage">
-    <div class="scene">
-    <div class="frame" role="img" aria-label="Contoh dasbor laporan kehadiran Nusantara Summit 2026 (data contoh)">
-      <div class="frame__bar">
-        <span class="dots"><i></i><i></i><i></i></span>
-        <span class="frame__title">Nusantara Summit 2026 · Laporan Kehadiran</span>
-      </div>
-      <div class="frame__body">
-        <aside class="side" aria-hidden="true">
-          <div class="side__brand"><span class="brand__mark"><svg class="icon icon--sm"><use href="#i-mark"/></svg></span>Antigravity</div>
-          <span class="side__item"><svg class="icon icon--sm"><use href="#i-grid"/></svg>Ringkasan</span>
-          <span class="side__item"><svg class="icon icon--sm"><use href="#i-users"/></svg>Peserta</span>
-          <span class="side__item"><svg class="icon icon--sm"><use href="#i-ticket"/></svg>E-Tiket</span>
-          <span class="side__item"><svg class="icon icon--sm"><use href="#i-scan"/></svg>Check-In</span>
-          <span class="side__item side__item--games"><svg class="icon icon--sm"><use href="#i-gift"/></svg>Games<i>Baru</i></span>
-          <span class="side__item is-active"><svg class="icon icon--sm"><use href="#i-chart"/></svg>Laporan</span>
-        </aside>
-        <div class="main" aria-hidden="true">
-          <div class="main__head">
-            <div>
-              <div class="main__title">Laporan Kehadiran</div>
-              <p>Data contoh · 6.482 check-in dari 8.240 terdaftar</p>
+          <div class="st-crm" id="st-crm" role="img" aria-label="Contoh dasbor check-in Nusantara Summit 2026 (data contoh): 6.482 dari 8.240 peserta sudah masuk, kehadiran 79%">
+            <div class="st-who"><svg viewBox="6 4 116 88"><use href="#logo-mark"/></svg><div><b>Nusantara Summit 2026</b><small>JCC Senayan · data contoh</small></div></div>
+            <div class="st-board"><em>Halaman:</em>Check-in<svg class="st-i"><use href="#i-download"/></svg></div>
+            <div class="st-sc st-s1"><span class="st-lb">Peserta</span><span class="st-ct">8.240</span>
+              <div class="st-num st-n1">6.482<small>sudah masuk</small></div>
+              <div class="st-num st-n2">1.758<small>belum hadir</small></div>
+              <div class="st-num st-n3">12<small>tiket ganda</small></div>
             </div>
-            <span class="btn btn--soft btn--sm"><svg class="icon icon--sm"><use href="#i-download"/></svg>Ekspor .xlsx</span>
+            <div class="st-sc st-s2"><span class="st-lb">Kehadiran</span><span class="st-ct">live</span><div class="st-big">79%</div>
+              <div class="st-spark"><i style="--h:18%"></i><i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:88%"></i><i style="--h:100%"></i><i style="--h:76%"></i><i style="--h:60%"></i><i style="--h:44%"></i><i style="--h:26%"></i><i style="--h:14%"></i></div>
+            </div>
+            <div class="st-avs">
+              <i style="top:15px;background:#5405F3">A</i>
+              <i style="top:53px;background:#2DE696;color:#08143E">B</i>
+              <i style="top:91px;background:#08143E">C</i>
+              <i style="top:129px;background:#8446FA">D</i>
+              <span>4 petugas</span>
+            </div>
+            <div class="st-chat">
+              <div class="st-msg" style="left:14px;top:15px;width:268px"><div class="st-t">Andi <span>Pintu 01 · Gerbang Utama</span><svg class="st-i"><use href="#i-scan"/></svg></div><p><b>Scan</b> <span class="st-mono">TCK-VIP-BUD-2026</span></p></div>
+              <div class="st-lookup" style="right:17px;top:72px"><svg class="st-i" id="st-spin"><use href="#i-loader"/></svg>Verifikasi tanda tangan</div>
+              <div class="st-found" id="st-found" style="left:56px;top:100px;width:226px"><p class="st-ok"><svg class="st-i"><use href="#i-check"/></svg>Tiket valid</p><p>Budi Hartanto · VIP Access Pass.</p><p>Masuk tercatat 09:41. Scan ulang otomatis ditolak.</p></div>
+            </div>
+            <div class="st-cur" id="st-cur"><svg viewBox="0 0 16 16"><path d="M2 1.5l11.5 6.2-5.2 1.3-2.4 4.9z" fill="#5405F3" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Panitia</span></div>
           </div>
-          <div class="seg">
-            <i style="flex:74.3;background:#1366f0"></i>
-            <i style="flex:19.9;background:#78baf3"></i>
-            <i style="flex:5.8;background:#0a1a33"></i>
-          </div>
-          <div class="seg-legend">
-            <span style="--c:#1366f0">Regular</span>
-            <span style="--c:#78baf3">VIP</span>
-            <span style="--c:#0a1a33">VVIP</span>
-          </div>
-          <table class="table">
-            <thead><tr><th>Kategori</th><th>Terdaftar</th><th>Check-in</th><th>Kehadiran</th></tr></thead>
-            <tbody>
-              <tr><td>Regular</td><td>6.120</td><td>4.730</td><td>77%</td></tr>
-              <tr><td>VIP</td><td>1.640</td><td>1.402</td><td>85%</td></tr>
-              <tr><td>VVIP</td><td>480</td><td>350</td><td>73%</td></tr>
-            </tbody>
-          </table>
+
+          <svg class="st-crowd" id="st-crowd" viewBox="0 0 1412 401" aria-hidden="true"></svg>
         </div>
-      </div>
-    </div>
 
-    <div class="hero__scan" aria-hidden="true">
-      <span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>
-      <div><b>Siti Rahmawati</b><span>Masuk berhasil · Pintu 01</span></div>
-    </div>
+        <div class="st-badge" id="st-badge">Check-in cepat dengan <span class="st-mk"><svg class="st-i"><use href="#i-scan"/></svg></span><span class="st-mono">kamera smartphone</span></div>
+        <h1 class="st-h1" id="st-h1"><span>Manajemen tiket acara,</span><span>dari registrasi hingga</span><span><em>check-in</em>.</span></h1>
+        <a class="st-cta" id="st-cta" href="#" data-wa-register target="_blank" rel="noopener">Daftar Sekarang</a>
+        <div class="st-hint" id="st-hint" aria-hidden="true"><i></i></div>
+        <h2 class="st-h2" id="st-h2"><span>Satu dasbor, dari gerbang</span><span>sampai panggung.</span></h2>
+      </section>
 
-    <div class="hero__game" aria-hidden="true">
-      <div class="hero__game-head"><span class="gi"><svg class="icon"><use href="#i-bolt"/></svg></span><div><b>Speed Quiz</b><span>Live · 7 dari 10 soal</span></div></div>
-      <ol>
-        <li><em>1</em>Rina<b>940</b></li>
-        <li><em>2</em>Dimas<b>880</b></li>
-      </ol>
-    </div>
-
-    <article class="hero__ticket" aria-label="Contoh e-tiket resmi">
-      <div class="tk">
-        <div class="tk__top"><span>Official E-Ticket</span><span class="chip chip--ok">VALID</span></div>
-        <div class="tk__event">Nusantara Summit 2026</div>
-        <div class="tk__body">
-          <dl>
-            <div><dt>Peserta</dt><dd>Budi Hartanto</dd></div>
-            <div><dt>Kategori</dt><dd>VIP Access Pass</dd></div>
-            <div><dt>Check-in</dt><dd>Main Gate, JCC Senayan</dd></div>
-          </dl>
-          <svg class="tk__qr" data-qr="TCK-NUSANTARA-8921" viewBox="0 0 25 25" role="img" aria-label="Contoh kode QR (simulasi)"></svg>
+      <!-- ───────── Panel: tabs and copy ───────── -->
+      <section class="st-panel" id="st-panel" aria-label="Fitur Tiketo">
+        <div class="st-tabs" id="st-tabs">
+          <button class="st-tab" id="st-tab0" type="button" style="--i:0"><b>Check-in</b><small>Scan pakai smartphone</small></button>
+          <button class="st-tab st-off" id="st-tab1" type="button" style="--i:1"><b>Modul Interaktif</b><small>Undian, kuis, foto</small></button>
+          <a class="st-tab st-off" href="#fitur" style="--i:2"><b>Laporan</b><small>Ekspor Excel (.xlsx)</small></a>
+          <a class="st-tab st-off" href="#biaya" style="--i:3"><b>Paket</b><small>Mulai Rp 500.000</small></a>
+          <div class="st-bar" id="st-bar0" style="--i:0"><i></i></div>
+          <div class="st-bar" id="st-bar1" style="--i:1"><i></i></div>
+          <div class="st-bar" style="--i:2"><i></i></div>
+          <div class="st-bar" style="--i:3"><i></i></div>
         </div>
-        <div class="tk__code">TCK-NUSANTARA-8921</div>
-      </div>
-    </article>
+        <div class="st-copy" id="st-copyA">
+          <h3>Check-in</h3>
+          <p>Petugas memindai e-tiket QR dengan kamera smartphone. Setiap tiket ditandatangani HMAC-SHA256, jadi tiket palsu dan tiket ganda langsung ditolak.</p>
+          <a href="#alur">Lihat alur check-in</a>
+        </div>
+        <div class="st-copy" id="st-copyB">
+          <h3>Modul Interaktif</h3>
+          <p>Lucky Draw, Stage Quiz, Photo Wall dan Photo Quest untuk audiens Anda. Roda undian hanya mengundi peserta yang sudah terverifikasi.</p>
+          <a href="#modul">Lihat modul interaktif</a>
+        </div>
+      </section>
+
+      <!-- ───────── Picture: the venue, the gate scanner, then the modules ───────── -->
+      <section class="st-pic" id="st-pic" aria-label="Tampilan contoh pemindaian dan modul">
+        <div class="st-venue" id="st-venue" aria-hidden="true"></div>
+        <div class="st-glass" id="st-glass" role="img" aria-label="Contoh pemindaian di Pintu 02: tiket yang sudah dipakai di Pintu 01 ditolak">
+          <div class="st-ch"><span class="st-on">01</span><span>02</span><span>03</span><span>04</span><span>05</span><small>Gerbang aktif</small></div>
+          <span class="st-gav">R</span>
+          <div class="st-msg" id="st-gmsg" style="left:58px;top:89px;width:269px;background:#fff"><div class="st-t">Rina <span>Pintu 02 · VIP</span><svg class="st-i"><use href="#i-scan"/></svg></div><p><b>Scan</b> <span class="st-mono">TCK-VIP-BUD-2026</span></p></div>
+          <div class="st-lookup" id="st-glook" style="right:24px;top:145px"><svg class="st-i" id="st-spin2"><use href="#i-loader"/></svg>Cek riwayat tiket</div>
+          <div class="st-found" id="st-gfound" style="left:103px;top:174px;width:224px"><p class="st-bad"><svg class="st-i"><use href="#i-x"/></svg>Tiket ganda, ditolak</p><p>Sudah dipakai pukul 09:41 di Pintu 01.</p><p>Minta petugas cek identitas peserta.</p></div>
+        </div>
+        <div id="st-intg" aria-hidden="true">
+          <div class="st-ints">
+            <div class="st-int"><span class="st-ic"><svg class="st-i"><use href="#i-gift"/></svg></span><div><b>Lucky Draw</b><small>3 pemenang</small></div></div>
+            <div class="st-int"><span class="st-ic"><svg class="st-i"><use href="#i-trophy"/></svg></span><div><b>Stage Quiz</b><small>Live · 7 dari 10 soal</small></div></div>
+            <div class="st-int"><span class="st-ic"><svg class="st-i"><use href="#i-image"/></svg></span><div><b>Photo Wall</b><small>Disetujui organizer</small></div></div>
+            <div class="st-int"><span class="st-ic"><svg class="st-i"><use href="#i-flag"/></svg></span><div><b>Photo Quest</b><small>Booth sponsor</small></div></div>
+            <div class="st-int"><span class="st-ic"><svg class="st-i"><use href="#i-mail"/></svg></span><div><b>E-tiket QR</b><small>Terkirim via email</small></div></div>
+            <div class="st-int"><span class="st-ic"><svg class="st-i"><use href="#i-download"/></svg></span><div><b>Laporan</b><small>Ekspor .xlsx</small></div></div>
+          </div>
+          <div class="st-wire" id="st-wire"></div>
+          <div class="st-ai" id="st-ai"><div><span class="st-cl"><svg class="st-i"><use href="#i-shield"/></svg></span><b>Peserta terverifikasi</b></div></div>
+        </div>
+        <svg class="st-venuefg" id="st-venuefg" viewBox="0 0 698 301" aria-hidden="true"></svg>
+        <span class="st-note">Tampilan contoh</span>
+      </section>
+
     </div>
   </div>
+</div>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__panel">
+    <div class="hero__rays" aria-hidden="true"></div>
 
-  <div class="clouds clouds--front" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <h1 id="hero-title">Manajemen Tiket Acara, dari Registrasi hingga <span class="hl">Check-In</span>.</h1>
+        <p class="hero__sub">Peserta daftar lewat form, tiket QR langsung terkirim, dan petugas tinggal scan di pintu masuk.</p>
+        <div class="hero__cta">
+          <a class="btn btn--mint btn--lg" href="#" data-wa-register target="_blank" rel="noopener">Daftar Sekarang<svg class="icon icon--sm"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--outline-light btn--lg" href="#biaya">Estimasi Biaya Paket</a>
+        </div>
+        <ul class="hero__facts" aria-label="Sorotan">
+          <li>Tanpa scanner khusus</li>
+          <li>Tiket anti-pemalsuan</li>
+          <li>Hingga 10.000+ peserta</li>
+        </ul>
+      </div>
+
+      <div class="hero__stage">
+        <div class="dash" role="img" aria-label="Contoh dasbor laporan kehadiran Nusantara Summit 2026 (data contoh): Regular 77%, VIP 85%, VVIP 73%">
+          <div class="dash__bar" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="dash__url">Nusantara Summit 2026 · Laporan Kehadiran</span>
+          </div>
+          <div class="dash__body" aria-hidden="true">
+            <aside class="dash__side">
+              <span class="dash__brand"><svg class="logo__mark"><use href="#logo-mark"/></svg>Tiketo</span>
+              <span><svg class="icon icon--sm"><use href="#i-grid"/></svg>Ringkasan</span>
+              <span><svg class="icon icon--sm"><use href="#i-users"/></svg>Peserta</span>
+              <span><svg class="icon icon--sm"><use href="#i-ticket"/></svg>E-Tiket</span>
+              <span><svg class="icon icon--sm"><use href="#i-scan"/></svg>Check-In</span>
+              <span><svg class="icon icon--sm"><use href="#i-gift"/></svg>Games<i>Baru</i></span>
+              <span class="is-active"><svg class="icon icon--sm"><use href="#i-chart"/></svg>Laporan</span>
+            </aside>
+            <div class="dash__main">
+              <div class="dash__head">
+                <div>
+                  <b>Laporan Kehadiran</b>
+                  <small>Data contoh · 6.482 check-in dari 8.240 terdaftar</small>
+                </div>
+                <span class="btn btn--soft btn--xs"><svg class="icon icon--sm"><use href="#i-download"/></svg>Ekspor .xlsx</span>
+              </div>
+              <div class="dash__kpis">
+                <div><small>Terdaftar</small><b>8.240</b></div>
+                <div><small>Check-in</small><b>6.482</b></div>
+                <div class="is-live"><small>Kehadiran</small><b>79%</b></div>
+              </div>
+              <ul class="att">
+                <li style="--v:77"><span>Regular</span><span class="att__bar"><i></i></span><span class="num">4.730 / 6.120</span><b>77%</b></li>
+                <li style="--v:85"><span>VIP</span><span class="att__bar"><i></i></span><span class="num">1.402 / 1.640</span><b>85%</b></li>
+                <li style="--v:73"><span>VVIP</span><span class="att__bar"><i></i></span><span class="num">350 / 480</span><b>73%</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="float float--scan" aria-hidden="true">
+          <div class="chipcard notched">
+            <span class="tick"><svg class="icon icon--sm"><use href="#i-check"/></svg></span>
+            <div><b>Siti Rahmawati</b><small>Masuk berhasil · Pintu 01</small></div>
+          </div>
+        </div>
+
+        <div class="float float--quiz" aria-hidden="true">
+          <div class="chipcard chipcard--violet notched">
+            <span class="gi"><svg class="icon icon--sm"><use href="#i-bolt"/></svg></span>
+            <div><b>Speed Quiz</b><small>Live · 7 dari 10 soal</small></div>
+          </div>
+        </div>
+
+        <div class="miniwheel" aria-hidden="true">
+          <svg class="miniwheel__pin" viewBox="0 0 24 22"><path d="M2 2h20L12 20z" fill="#2DE696" stroke="#08143E" stroke-width="2.4" stroke-linejoin="round"/></svg>
+          <svg class="miniwheel__disc" viewBox="0 0 200 200"><g class="miniwheel__rotor" id="hero-rotor"></g></svg>
+          <span class="miniwheel__tag">Lucky Draw</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ───────── Interactive demo ───────── -->
+<section class="section section--lav" id="alur" aria-labelledby="alur-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="alur-title">Dari form pendaftaran ke gerbang masuk</h2>
+      <p>Isi form, terbitkan tiket, lalu pindai di gerbang. Coba langsung, datanya hanya contoh.</p>
+    </div>
+
+    <ol class="stepper" id="stepper" aria-label="Progres demo">
+      <li class="is-active" data-step="1"><i></i>Registrasi peserta</li>
+      <li data-step="2"><i></i>Tiket terkirim</li>
+      <li data-step="3"><i></i>Pemindaian di gerbang</li>
+    </ol>
+
+    <div class="demo">
+      <!-- Step 1 -->
+      <article class="card demo__reg">
+        <div class="card__head">
+          <span class="stepdot">1</span>
+          <div>
+            <h3>Formulir pendaftaran kustom</h3>
+            <p>Peserta mengisi form, panitia menyetujui, e-tiket QR terbit otomatis.</p>
+          </div>
+        </div>
+
+        <div class="reg">
+          <form class="form" id="reg-form" novalidate>
+            <div class="field">
+              <label for="reg-name">Nama Lengkap Peserta</label>
+              <input class="input" id="reg-name" name="name" type="text" autocomplete="off" placeholder="Contoh: Budi Hartanto" aria-describedby="reg-name-err" required>
+              <div class="field-error" id="reg-name-err" role="alert"></div>
+            </div>
+            <fieldset class="field">
+              <legend>Kategori Akses</legend>
+              <div class="seg">
+                <label><input type="radio" name="cat" value="REG"><span>Regular</span></label>
+                <label><input type="radio" name="cat" value="VIP" checked><span>VIP</span></label>
+                <label><input type="radio" name="cat" value="VVIP"><span>VVIP</span></label>
+              </div>
+            </fieldset>
+            <button class="btn btn--primary btn--block" type="submit">Daftarkan &amp; Terbitkan Tiket</button>
+          </form>
+
+          <div class="reg__out">
+            <div class="mail-row"><svg class="icon icon--sm"><use href="#i-mail"/></svg><span id="mail-row">Tiket terkirim ke email peserta</span></div>
+            <div class="wallet notched" id="mini-ticket" aria-live="polite">
+              <div class="wallet__top">
+                <small>Nusantara Summit 2026</small>
+                <span class="badge badge--mint" id="mt-cat">VIP</span>
+              </div>
+              <div class="wallet__body">
+                <svg class="qr" id="mt-qr" data-qr="TCK-VIP-BUD-2026" viewBox="0 0 25 25" role="img" aria-label="Contoh kode QR (simulasi)"></svg>
+                <dl>
+                  <div><dt>Peserta</dt><dd id="mt-name">Budi Hartanto</dd></div>
+                  <div><dt>Status</dt><dd><span class="badge" id="mt-status">TERDAFTAR</span></dd></div>
+                </dl>
+              </div>
+              <div class="wallet__foot"><span>Kode tiket</span><span class="mono" id="mt-code">TCK-VIP-BUD-2026</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Step 2 -->
+      <article class="card demo__gate">
+        <div class="card__head">
+          <span class="stepdot">2</span>
+          <div>
+            <h3>Scan tiket dengan kamera smartphone</h3>
+            <p>Tanpa scanner khusus. Tiket yang sudah dipakai langsung ditolak.</p>
+          </div>
+        </div>
+
+        <div class="gate">
+          <div class="scanner" id="viewfinder">
+            <div class="scanner__top"><b>Pintu 01</b><span class="badge badge--ok" id="gate-state"><i class="dot"></i>Siap memindai</span></div>
+            <div class="vf" aria-hidden="true">
+              <i class="vf__c vf__tl"></i><i class="vf__c vf__tr"></i><i class="vf__c vf__bl"></i><i class="vf__c vf__br"></i>
+              <svg class="vf__qr" id="vf-qr" viewBox="0 0 25 25"></svg>
+              <span class="vf__line"></span>
+            </div>
+            <div class="verdict" id="vf-msg" role="status" aria-live="polite">
+              <svg class="icon"><use href="#i-camera"/></svg>
+              <span>Arahkan kamera ke QR tiket</span>
+            </div>
+          </div>
+
+          <div class="gate__side">
+            <div class="scan-actions">
+              <button class="btn btn--primary" type="button" id="scan-valid">Simulasi Tiket Valid</button>
+              <button class="btn btn--outline" type="button" id="scan-dup">Simulasi Tiket Ganda</button>
+            </div>
+            <div class="history">
+              <div class="history__head"><b>Riwayat pindai</b><small>Pintu 01</small></div>
+              <ul id="history" aria-live="off">
+                <li><span class="avatar">SR</span><div class="who"><b>Siti Rahmawati</b><span>Pintu 01 · 09:41</span></div><span class="badge badge--ok">Masuk</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
 </section>
 
-<!-- ───────── Capability strip ───────── -->
-<section class="strip" aria-label="Kemampuan platform">
+<!-- ───────── Scale & trust (navy) ───────── -->
+<section class="section section--navy" id="fitur" aria-labelledby="fitur-title">
+  <div class="navy__rays" aria-hidden="true"></div>
   <div class="wrap">
-    <ul>
-      <li><svg class="icon"><use href="#i-qr"/></svg>QR E-Ticket</li>
-      <li><svg class="icon"><use href="#i-scan"/></svg>Validasi Gerbang Cepat</li>
-      <li><svg class="icon"><use href="#i-form"/></svg>Form Kustom</li>
-      <!-- Face recognition: tambahkan <li> di sini kalau jadi dipakai -->
-      <li class="is-hl"><a href="#modul"><svg class="icon"><use href="#i-gift"/></svg>Games Interaktif<small>Undian, kuis, foto</small></a></li>
-      <li><svg class="icon"><use href="#i-download"/></svg>Ekspor Excel</li>
-      <li><svg class="icon"><use href="#i-sync"/></svg>Sinkron Multi-Perangkat</li>
-      <li><svg class="icon"><use href="#i-users"/></svg>10.000+ Peserta</li>
+    <div class="head head--light">
+      <h2 id="fitur-title">Dirancang untuk event berskala besar</h2>
+      <p>Empat langkah, dari peserta mengisi form sampai laporan kehadiran.</p>
+    </div>
+
+    <ol class="flow">
+      <li class="stage">
+        <span class="stage__dot" aria-hidden="true"></span>
+        <h3><small>Registrasi</small>Form anti-spam</h3>
+        <p>Peserta mengisi form, panitia menyetujui, e-tiket QR terbit otomatis.</p>
+        <div class="stage__art builder" aria-label="Pertanyaan yang bisa diatur (contoh)">
+          <div><span class="grip" aria-hidden="true"></span><b>Nama Lengkap</b><span class="pill">Wajib</span></div>
+          <div><span class="grip" aria-hidden="true"></span><b>Kategori Akses</b><span class="pill">Pilihan</span></div>
+          <div><span class="grip" aria-hidden="true"></span><b>Perlindungan anti-spam</b><span class="switch" aria-label="aktif"></span></div>
+          <div class="builder__add"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Tambah pertanyaan</div>
+        </div>
+      </li>
+      <li class="stage">
+        <span class="stage__dot" aria-hidden="true"></span>
+        <h3><small>Tiket terkirim</small>QR e-ticket via email</h3>
+        <p>Setelah panitia menyetujui, tiket dikirim lewat email lengkap dengan barcode anti-pemalsuan.</p>
+        <div class="stage__art mailbox" aria-hidden="true">
+          <div class="mailbox__row"><svg class="icon icon--sm"><use href="#i-mail"/></svg><div><b>E-tiket Nusantara Summit 2026</b><small>Tiket terkirim ke email peserta</small></div></div>
+          <div class="mailbox__tk notched"><svg class="qr" data-qr="TCK-REG-MAY-2026" viewBox="0 0 25 25"></svg><div><b>Maya Kusuma</b><small class="mono">TCK-REG-MAY-2026</small></div></div>
+        </div>
+      </li>
+      <li class="stage">
+        <span class="stage__dot" aria-hidden="true"></span>
+        <h3><small>Pemindaian di gerbang</small>Scan gerbang multi-gate</h3>
+        <p>Gerbang aktif dengan beberapa petugas sekaligus, langsung dari smartphone.</p>
+        <ul class="stage__art gates" aria-label="Gerbang aktif (contoh)">
+          <li><span class="avatar">A</span><span><b>Pintu 01</b><small>Gerbang Utama · Reguler</small></span><i class="live">Aktif</i></li>
+          <li><span class="avatar">B</span><span><b>Pintu 02</b><small>Gerbang VIP &amp; VVIP</small></span><i class="live">Aktif</i></li>
+          <li><span class="avatar">C</span><span><b>Pintu 03</b><small>Gerbang Selatan · Reguler</small></span><i class="live">Aktif</i></li>
+          <li><span class="avatar">D</span><span><b>Pintu 04</b><small>Pintu Media &amp; Pers</small></span><i class="live">Aktif</i></li>
+          <li><span class="avatar">E</span><span><b>Pintu 05</b><small>Pintu Panitia &amp; Sponsor</small></span><i class="live">Aktif</i></li>
+        </ul>
+      </li>
+      <li class="stage">
+        <span class="stage__dot" aria-hidden="true"></span>
+        <h3><small>Laporan kehadiran</small>Laporan &amp; ekspor Excel</h3>
+        <p>Pantau check-in per jam dan unduh sebagai Excel (.xlsx) dengan satu klik.</p>
+        <div class="stage__art report">
+          <div class="report__top"><b>Check-in per jam (data contoh)</b><span class="pill pill--mint"><svg class="icon icon--sm"><use href="#i-download"/></svg>.xlsx</span></div>
+          <div class="bars" aria-hidden="true">
+            <i style="--h:18%"></i><i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:88%"></i><i style="--h:100%"></i><i style="--h:76%"></i><i style="--h:60%"></i><i style="--h:44%"></i><i style="--h:26%"></i><i style="--h:14%"></i>
+          </div>
+          <div class="bars-axis" aria-hidden="true"><span>08.00</span><span>12.00</span><span>16.00</span></div>
+          <dl class="stat3" aria-label="Ringkasan kehadiran (data contoh)">
+            <div><dt>Terdaftar</dt><dd>8.240</dd></div>
+            <div><dt>Check-in</dt><dd>6.482</dd></div>
+            <div><dt>Kehadiran</dt><dd>79%</dd></div>
+          </dl>
+        </div>
+      </li>
+    </ol>
+
+    <ul class="trust">
+      <li><span class="trust__ic"><svg class="icon"><use href="#i-lock"/></svg></span><b>Tiket bertanda tangan</b><span>Penandatanganan HMAC-SHA256 pada setiap tiket.</span></li>
+      <li><span class="trust__ic"><svg class="icon"><use href="#i-layers"/></svg></span><b>Arsitektur skalabel</b><span>Siap untuk lonjakan peserta di jam masuk.</span></li>
+      <li><span class="trust__ic"><svg class="icon"><use href="#i-shield"/></svg></span><b>Perlindungan data</b><span>Data peserta dikelola terpusat dan aman.</span></li>
+      <li><span class="trust__ic"><svg class="icon"><use href="#i-gauge"/></svg></span><b>Proteksi lalu lintas</b><span>Sistem tetap stabil saat ribuan peserta masuk bersamaan.</span></li>
     </ul>
   </div>
 </section>
 
-<!-- ───────── Modul interaktif ───────── -->
-<section class="section section--tint" id="modul" aria-labelledby="modul-title">
+<!-- ───────── Pricing ───────── -->
+<section class="section section--lav" id="biaya" aria-labelledby="biaya-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="biaya-title">Estimasi biaya sesuai kapasitas</h2>
+      <p>Geser sesuai perkiraan jumlah peserta, nanti kami tunjukkan paket yang cocok.</p>
+    </div>
+
+    <div class="sizer">
+      <div class="sizer__top">
+        <div>
+          <label for="cap">Perkiraan jumlah peserta</label>
+          <output class="sizer__value" id="cap-out" for="cap">1.500 <small>peserta</small></output>
+        </div>
+        <span class="badge badge--violet" id="cap-rec">Rekomendasi: Paket Professional</span>
+      </div>
+      <input class="range" id="cap" type="range" min="100" max="10000" step="100" value="1500" aria-label="Perkiraan jumlah peserta">
+      <div class="ticks" aria-hidden="true">
+        <span style="left:0">100</span><span style="left:24.24%">2.500</span><span style="left:49.49%">5.000</span><span style="left:100%">10.000+</span>
+      </div>
+    </div>
+
+    <div class="plans" id="plans">
+      <article class="plan" data-plan="starter">
+        <div class="plan__card notched">
+          <div class="plan__head">
+            <div class="plan__name"><h3>Starter</h3><span class="badge badge--violet" data-rec hidden>Direkomendasikan</span></div>
+            <div class="plan__price"><small>Rp</small>500.000</div>
+            <div class="plan__cap">Hingga 500 peserta · 1 event</div>
+          </div>
+          <ul class="plan__list">
+            <li>Formulir registrasi</li>
+            <li>E-ticket QR</li>
+            <li>Aplikasi scanner smartphone</li>
+            <li>Email konfirmasi</li>
+            <li>Ekspor Excel</li>
+          </ul>
+          <a class="btn btn--outline btn--block" href="#" data-wa-plan="Starter" target="_blank" rel="noopener">Pilih &amp; Ajukan Pendaftaran</a>
+        </div>
+      </article>
+
+      <article class="plan plan--pop" data-plan="professional">
+        <svg class="plan__pointer" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 3h32L20 27z" fill="#2DE696" stroke="#08143E" stroke-width="3" stroke-linejoin="round"/></svg>
+        <div class="plan__card notched">
+          <div class="plan__head">
+            <div class="plan__name"><h3>Professional</h3><span class="badge badge--mint">Pilihan Terpopuler</span></div>
+            <div class="plan__price"><small>Rp</small>1.500.000</div>
+            <div class="plan__cap">Hingga 2.500 peserta · 5 event</div>
+          </div>
+          <ul class="plan__list">
+            <li class="plan__lead">Semua di Starter, ditambah:</li>
+            <li>Link &amp; branding kustom</li>
+            <li>Check-in multi-petugas</li>
+            <li>Prioritas verifikasi pembayaran</li>
+            <li>Modul hiburan audiens (opsional)</li>
+            <li>Ekspor kehadiran real-time</li>
+          </ul>
+          <a class="btn btn--mint btn--block" href="#" data-wa-plan="Professional" target="_blank" rel="noopener">Pilih &amp; Ajukan Pendaftaran</a>
+        </div>
+      </article>
+
+      <article class="plan" data-plan="enterprise">
+        <div class="plan__card notched">
+          <div class="plan__head">
+            <div class="plan__name"><h3>Enterprise</h3><span class="badge badge--violet" data-rec hidden>Direkomendasikan</span></div>
+            <div class="plan__price"><small>Rp</small>3.500.000</div>
+            <div class="plan__cap">Hingga 10.000 peserta · 999 event</div>
+          </div>
+          <ul class="plan__list">
+            <li class="plan__lead">Semua di Professional, ditambah:</li>
+            <li>Bantuan teknis on-site</li>
+            <li>Keempat modul interaktif</li>
+            <li>Kustomisasi domain &amp; branding penuh</li>
+            <li>SLA 99.98%</li>
+          </ul>
+          <a class="btn btn--outline btn--block" href="#" data-wa-plan="Enterprise" target="_blank" rel="noopener">Pilih &amp; Ajukan Pendaftaran</a>
+        </div>
+      </article>
+    </div>
+    <div class="plans__dots" id="plan-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- ───────── Interactive modules ───────── -->
+<section class="section" id="modul" aria-labelledby="modul-title">
   <div class="wrap">
     <div class="head">
       <h2 id="modul-title">Games dan modul interaktif untuk acara Anda</h2>
@@ -202,361 +578,120 @@
     </div>
 
     <div class="mods">
-      <article class="card m-1">
-        <div class="mod__head"><svg class="icon mod__icon"><use href="#i-gift"/></svg><h3>Lucky Draw</h3><span class="chip chip--ok">Tersedia</span></div>
-        <p>Roda hadiah animasi yang hanya mengundi peserta terverifikasi, dengan peluang hadiah yang bisa diatur.</p>
-        <div class="mod__art draw">
-          <div class="wheel">
-            <div class="wheel__tilt">
-            <svg class="wheel__pin" viewBox="0 0 22 26" fill="currentColor" aria-hidden="true"><path d="M11 26L1 9a11.5 11.5 0 1 1 20 0z"/><circle cx="11" cy="10" r="4" fill="#fff"/></svg>
-            <div class="wheel__disc"><svg viewBox="0 0 200 200" id="wheel" role="img" aria-label="Roda undian contoh"><g class="wheel__rotor" id="wheel-rotor"></g></svg></div>
-            </div>
+      <article class="mod mod--draw">
+        <div class="draw__copy">
+          <div class="mod__head"><span class="mod__ic"><svg class="icon"><use href="#i-gift"/></svg></span><h3>Lucky Draw</h3><span class="badge badge--mint">Tersedia</span></div>
+          <p>Roda hadiah animasi yang hanya mengundi peserta terverifikasi, dengan peluang hadiah yang bisa diatur.</p>
+          <div class="winner" id="winner" role="status" aria-live="polite">Tekan <strong>Putar Roda</strong> untuk mengundi peserta terverifikasi (nama contoh).</div>
+          <div class="draw__actions">
+            <button class="btn btn--mint btn--lg" type="button" id="spin">Putar Roda</button>
+            <a class="btn btn--outline-light" href="#" data-wa-mod="Lucky Draw" target="_blank" rel="noopener"><svg class="icon icon--sm"><use href="#i-chat"/></svg>Ajukan Minat Modul</a>
           </div>
-          <div class="draw__out">
-            <div class="winner" id="winner" role="status" aria-live="polite">Tekan <strong>Putar Roda</strong> untuk mengundi peserta terverifikasi (nama contoh).</div>
-            <button class="btn btn--primary" type="button" id="spin">Putar Roda</button>
-          </div>
+          <span class="demo-note demo-note--light">Tampilan contoh</span>
         </div>
-        <div class="mod__foot"><span class="demo-note">Tampilan contoh</span><a class="btn btn--soft btn--sm" href="#" data-wa-mod="Lucky Draw" target="_blank" rel="noopener">Ajukan Minat Modul</a></div>
+        <div class="wheel">
+          <svg class="wheel__pin" viewBox="0 0 48 44" aria-hidden="true"><path d="M4 4h40L24 40z" fill="#2DE696" stroke="#08143E" stroke-width="4" stroke-linejoin="round"/></svg>
+          <div class="wheel__disc"><svg viewBox="0 0 200 200" role="img" aria-label="Roda undian contoh"><g class="wheel__rotor" id="wheel-rotor"></g></svg></div>
+        </div>
       </article>
 
-      <article class="card m-2">
-        <div class="mod__head"><svg class="icon mod__icon"><use href="#i-image"/></svg><h3>Interactive Photo Wall</h3><span class="chip chip--ok">Tersedia</span></div>
+      <article class="mod">
+        <div class="mod__head"><span class="mod__ic"><svg class="icon"><use href="#i-image"/></svg></span><h3>Interactive Photo Wall</h3><span class="badge badge--ok">Tersedia</span></div>
         <p>Galeri foto langsung di layar panggung, dengan persetujuan organizer sebelum tampil.</p>
         <div class="mod__art wall" aria-hidden="true">
-          <div><svg class="icon"><use href="#i-image"/></svg><span class="chip chip--ok">Tampil</span></div>
-          <div><svg class="icon"><use href="#i-image"/></svg><span class="chip chip--ok">Tampil</span></div>
-          <div><svg class="icon"><use href="#i-image"/></svg><span class="chip chip--warn">Menunggu</span></div>
-          <div><svg class="icon"><use href="#i-image"/></svg><span class="chip chip--ok">Tampil</span></div>
-          <div><svg class="icon"><use href="#i-image"/></svg><span class="chip chip--warn">Menunggu</span></div>
-          <div><svg class="icon"><use href="#i-image"/></svg><span class="chip chip--ok">Tampil</span></div>
+          <div class="t1"><span class="badge badge--ok">Tampil</span></div>
+          <div class="t2"><span class="badge badge--ok">Tampil</span></div>
+          <div class="t3"><span class="badge badge--wait">Menunggu</span></div>
+          <div class="t4"><span class="badge badge--ok">Tampil</span></div>
+          <div class="t5"><span class="badge badge--wait">Menunggu</span></div>
+          <div class="t6"><span class="badge badge--ok">Tampil</span></div>
         </div>
-        <div class="mod__foot"><span class="demo-note">Tampilan contoh</span><a class="btn btn--soft btn--sm" href="#" data-wa-mod="Interactive Photo Wall" target="_blank" rel="noopener">Ajukan Minat Modul</a></div>
+        <div class="mod__foot"><span class="demo-note">Tampilan contoh</span><a class="btn btn--ghost btn--sm" href="#" data-wa-mod="Interactive Photo Wall" target="_blank" rel="noopener"><svg class="icon icon--sm"><use href="#i-chat"/></svg>Ajukan Minat Modul</a></div>
       </article>
 
-      <article class="card m-3">
-        <div class="mod__head"><svg class="icon mod__icon"><use href="#i-trophy"/></svg><h3>Stage Quiz</h3><span class="chip chip--ok">Tersedia</span></div>
+      <article class="mod">
+        <div class="mod__head"><span class="mod__ic"><svg class="icon"><use href="#i-trophy"/></svg></span><h3>Stage Quiz</h3><span class="badge badge--ok">Tersedia</span></div>
         <p>Kuis trivia real-time dengan papan skor langsung. Peserta masuk lewat kode QR.</p>
         <ol class="mod__art board" aria-label="Papan skor contoh">
-          <li style="--w:96%"><span>1</span><span>Rina A.</span><span>980</span></li>
-          <li style="--w:90%"><span>2</span><span>Dimas P.</span><span>940</span></li>
-          <li style="--w:84%"><span>3</span><span>Salsa K.</span><span>910</span></li>
+          <li style="--w:96%"><span class="board__rank">1</span><span>Rina A.</span><span class="num">980</span></li>
+          <li style="--w:90%"><span class="board__rank">2</span><span>Dimas P.</span><span class="num">940</span></li>
+          <li style="--w:84%"><span class="board__rank">3</span><span>Salsa K.</span><span class="num">910</span></li>
         </ol>
-        <div class="mod__foot"><span class="demo-note">Tampilan contoh</span><a class="btn btn--soft btn--sm" href="#" data-wa-mod="Stage Quiz" target="_blank" rel="noopener">Ajukan Minat Modul</a></div>
+        <div class="mod__foot"><span class="demo-note">Tampilan contoh</span><a class="btn btn--ghost btn--sm" href="#" data-wa-mod="Stage Quiz" target="_blank" rel="noopener"><svg class="icon icon--sm"><use href="#i-chat"/></svg>Ajukan Minat Modul</a></div>
       </article>
 
-      <article class="card m-4">
-        <div class="mod__head"><svg class="icon mod__icon"><use href="#i-flag"/></svg><h3>Photo Quest</h3><span class="chip chip--ok">Tersedia</span></div>
+      <article class="mod">
+        <div class="mod__head"><span class="mod__ic"><svg class="icon"><use href="#i-flag"/></svg></span><h3>Photo Quest</h3><span class="badge badge--ok">Tersedia</span></div>
         <p>Perburuan foto di booth sponsor, dengan validasi otomatis dan pengumuman pemenang real-time.</p>
         <ul class="mod__art quest" aria-label="Daftar misi contoh">
-          <li><svg class="icon"><use href="#i-camera"/></svg>Booth Sponsor A<span class="chip chip--ok">Tervalidasi</span></li>
-          <li><svg class="icon"><use href="#i-camera"/></svg>Booth Sponsor B<span class="chip chip--ok">Tervalidasi</span></li>
-          <li><svg class="icon"><use href="#i-camera"/></svg>Booth Sponsor C<span class="chip chip--warn">Menunggu foto</span></li>
+          <li><span class="quest__ic is-done"><svg class="icon icon--sm"><use href="#i-check"/></svg></span>Booth Sponsor A<span class="badge badge--ok">Tervalidasi</span></li>
+          <li><span class="quest__ic is-done"><svg class="icon icon--sm"><use href="#i-check"/></svg></span>Booth Sponsor B<span class="badge badge--ok">Tervalidasi</span></li>
+          <li><span class="quest__ic"><svg class="icon icon--sm"><use href="#i-camera"/></svg></span>Booth Sponsor C<span class="badge badge--wait">Menunggu foto</span></li>
         </ul>
-        <div class="mod__foot"><span class="demo-note">Tampilan contoh</span><a class="btn btn--soft btn--sm" href="#" data-wa-mod="Photo Quest" target="_blank" rel="noopener">Ajukan Minat Modul</a></div>
+        <div class="mod__foot"><span class="demo-note">Tampilan contoh</span><a class="btn btn--ghost btn--sm" href="#" data-wa-mod="Photo Quest" target="_blank" rel="noopener"><svg class="icon icon--sm"><use href="#i-chat"/></svg>Ajukan Minat Modul</a></div>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- ───────── Alur registrasi & check-in ───────── -->
-<section class="section" id="alur" aria-labelledby="alur-title">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="alur-title">Dari form pendaftaran ke gerbang masuk</h2>
-      <p>Empat langkah, dari peserta mengisi form sampai laporan kehadiran. Coba langsung, datanya hanya contoh.</p>
-    </div>
-
-    <div class="flow">
-      <!-- Step 1 -->
-      <article class="card">
-        <span class="step"><b>1</b>Registrasi peserta</span>
-        <h3>Formulir pendaftaran kustom</h3>
-        <p>Peserta mengisi form, panitia menyetujui, e-tiket QR terbit otomatis.</p>
-
-        <form class="form" id="reg-form" novalidate>
-          <div class="field">
-            <label for="reg-name">Nama Lengkap Peserta</label>
-            <input class="input" id="reg-name" name="name" type="text" autocomplete="off" placeholder="Contoh: Budi Hartanto" aria-describedby="reg-name-err" required>
-            <div class="field-error" id="reg-name-err" role="alert"></div>
-          </div>
-          <fieldset class="field">
-            <legend>Kategori Akses</legend>
-            <div class="radios">
-              <label><input type="radio" name="cat" value="REG"><span>Regular</span></label>
-              <label><input type="radio" name="cat" value="VIP" checked><span>VIP</span></label>
-              <label><input type="radio" name="cat" value="VVIP"><span>VVIP</span></label>
-            </div>
-          </fieldset>
-          <button class="btn btn--primary btn--block" type="submit">Daftarkan &amp; Terbitkan Tiket</button>
-        </form>
-
-        <div class="builder-box">
-          <div class="sec-label">Pertanyaan yang bisa diatur</div>
-          <div class="builder" aria-hidden="true">
-            <div class="builder__row"><span class="grip"></span><b>Nama Lengkap</b><span class="chip">Wajib</span></div>
-            <div class="builder__row"><span class="grip"></span><b>Kategori Akses</b><span class="chip">Pilihan</span></div>
-            <div class="builder__row"><span class="grip"></span><b>Perlindungan anti-spam</b><span class="switch"></span></div>
-            <div class="builder__row builder__row--add"><svg class="icon icon--sm"><use href="#i-plus"/></svg>Tambah pertanyaan</div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Step 2 -->
-      <article class="card">
-        <span class="step"><b>2</b>Tiket terkirim</span>
-        <h3>QR e-ticket unik</h3>
-        <p>Setelah panitia menyetujui, tiket dikirim lewat email lengkap dengan barcode anti-pemalsuan.</p>
-        <div class="mail-row"><svg class="icon icon--sm"><use href="#i-mail"/></svg>Tiket terkirim ke email peserta</div>
-        <div class="phone-wrap">
-          <div class="phone" role="img" aria-label="Mockup smartphone yang menampilkan e-tiket peserta">
-            <div class="phone__screen">
-              <div class="phone__status" aria-hidden="true"><span>09:41</span><span class="phone__island"></span><span class="phone__sys"><svg viewBox="0 0 18 12"><path d="M1 10h2V8H1zM5 10h2V6H5zM9 10h2V4H9zM13 10h2V1h-2z"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.500" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2"/><path d="M24 4v4" stroke="currentColor" opacity=".5"/></svg></span></div>
-              <div class="phone__app"><b>Tiket saya</b><span class="chip" id="mt-status">TERDAFTAR</span></div>
-              <div class="wallet mini-ticket" id="mini-ticket" aria-live="polite">
-                <div class="wallet__top">
-                  <small>Nusantara Summit 2026</small>
-                  <strong id="mt-cat">VIP</strong>
-                </div>
-                <svg class="wallet__qr" id="mt-qr" data-qr="TCK-VIP-BUD-2026" viewBox="0 0 25 25" role="img" aria-label="Contoh kode QR (simulasi)"></svg>
-                <dl class="wallet__dl">
-                  <div><dt>Peserta</dt><dd id="mt-name">Budi Hartanto</dd></div>
-                  <div><dt>Kode tiket</dt><dd class="tk__code--ink mono" id="mt-code">TCK-VIP-BUD-2026</dd></div>
-                </dl>
-              </div>
-              <div class="phone__home" aria-hidden="true"></div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Step 3 -->
-      <article class="card">
-        <span class="step"><b>3</b>Pemindaian di gerbang</span>
-        <h3>Scan tiket dengan kamera smartphone</h3>
-        <p>Tanpa scanner khusus. Tiket yang sudah dipakai langsung ditolak.</p>
-
-        <div class="scanner">
-          <div class="phone-wrap">
-            <div class="phone" role="group" aria-label="Mockup smartphone petugas dengan pemindai QR">
-              <div class="phone__screen">
-                <div class="phone__status" aria-hidden="true"><span>09:41</span><span class="phone__island"></span><span class="phone__sys"><svg viewBox="0 0 18 12"><path d="M1 10h2V8H1zM5 10h2V6H5zM9 10h2V4H9zM13 10h2V1h-2z"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.500" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2"/><path d="M24 4v4" stroke="currentColor" opacity=".5"/></svg></span></div>
-                <div class="phone__app"><b>Pintu 01</b><span class="chip chip--ok" id="gate-state">Siap memindai</span></div>
-                <div class="viewfinder" id="viewfinder">
-                  <div class="vf-frame" aria-hidden="true">
-                    <i class="vf-c vf-tl"></i><i class="vf-c vf-tr"></i><i class="vf-c vf-bl"></i><i class="vf-c vf-br"></i>
-                    <div class="vf-qrwrap"><svg class="vf-qr" id="vf-qr" viewBox="0 0 25 25"></svg></div>
-                    <span class="viewfinder__line"></span>
-                  </div>
-                  <div class="viewfinder__msg" id="vf-msg" role="status" aria-live="polite">
-                    <svg class="icon"><use href="#i-camera"/></svg>
-                    <span>Arahkan kamera ke QR tiket</span>
-                  </div>
-                </div>
-                <div class="phone__hint" aria-hidden="true">Tanpa scanner khusus</div>
-                <div class="phone__home" aria-hidden="true"></div>
-              </div>
-            </div>
-          </div>
-          <div class="scan-actions">
-            <button class="btn btn--primary" type="button" id="scan-valid">Simulasi Tiket Valid</button>
-            <button class="btn btn--soft" type="button" id="scan-dup">Simulasi Tiket Ganda</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- Step 4 -->
-      <article class="card b-d">
-        <span class="step"><b>4</b>Laporan kehadiran</span>
-        <h3>Data kehadiran terpusat</h3>
-        <p>Pantau check-in per jam dan unduh sebagai Excel (.xlsx) dengan satu klik.</p>
-        <div class="art">
-          <div class="report" aria-hidden="true">
-            <div class="report__top"><b>Check-in per jam (data contoh)</b><span class="btn btn--soft btn--sm"><svg class="icon icon--sm"><use href="#i-download"/></svg>Unduh .xlsx</span></div>
-            <div class="bars">
-              <i style="--h:18%"></i><i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:88%"></i><i style="--h:100%"></i><i style="--h:76%"></i><i style="--h:60%"></i><i style="--h:44%"></i><i style="--h:26%"></i><i style="--h:14%"></i>
-            </div>
-            <div class="bars-axis"><span>08.00</span><span>10.00</span><span>12.00</span><span>14.00</span><span>16.00</span></div>
-          </div>
-        </div>
-        <div class="builder-box">
-          <div class="sec-label">Gerbang aktif (beberapa petugas sekaligus)</div>
-          <div class="gates" aria-hidden="true">
-            <div class="gates__row"><span class="avatar">A</span><span class="gate-name"><b>Pintu 01</b><small>Gerbang Utama · Reguler</small></span><span class="chip chip--ok">Aktif</span></div>
-            <div class="gates__row"><span class="avatar">B</span><span class="gate-name"><b>Pintu 02</b><small>Gerbang VIP & VVIP</small></span><span class="chip chip--ok">Aktif</span></div>
-            <div class="gates__row"><span class="avatar">C</span><span class="gate-name"><b>Pintu 03</b><small>Gerbang Selatan · Reguler</small></span><span class="chip chip--ok">Aktif</span></div>
-            <div class="gates__row"><span class="avatar">D</span><span class="gate-name"><b>Pintu 04</b><small>Pintu Media & Pers</small></span><span class="chip chip--ok">Aktif</span></div>
-            <div class="gates__row"><span class="avatar">E</span><span class="gate-name"><b>Pintu 05</b><small>Pintu Panitia & Sponsor</small></span><span class="chip chip--ok">Aktif</span></div>
-          </div>
-        </div>
-        <dl class="stat3" aria-label="Ringkasan kehadiran (data contoh)">
-          <div><dt>Terdaftar</dt><dd>8.240</dd></div>
-          <div><dt>Check-in</dt><dd>6.482</dd></div>
-          <div><dt>Kehadiran</dt><dd>79%</dd></div>
-        </dl>
-      </article>
-    </div>
-
-    <ul class="assure">
-      <li><svg class="icon"><use href="#i-lock"/></svg><b>Tiket bertanda tangan</b>Penandatanganan HMAC-SHA256 pada setiap tiket.</li>
-      <li><svg class="icon"><use href="#i-layers"/></svg><b>Arsitektur skalabel</b>Siap untuk lonjakan peserta di jam masuk.</li>
-      <li><svg class="icon"><use href="#i-shield"/></svg><b>Perlindungan data</b>Data peserta dikelola terpusat dan aman.</li>
-      <li><svg class="icon"><use href="#i-gauge"/></svg><b>Proteksi lalu lintas</b>Sistem tetap stabil saat ribuan peserta masuk bersamaan.</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ───────── Estimasi biaya ───────── -->
-<section class="section section--panel" id="biaya" aria-labelledby="biaya-title">
-  <div class="panel pricing">
-    <div class="clouds clouds--back" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="head">
-        <h2 id="biaya-title">Estimasi biaya sesuai kapasitas</h2>
-        <p>Geser sesuai perkiraan jumlah peserta, nanti kami tunjukkan paket yang cocok.</p>
-      </div>
-
-      <div class="sizer">
-        <div class="sizer__top">
-          <div>
-            <label for="cap">Perkiraan jumlah peserta</label>
-            <output class="sizer__value" id="cap-out" for="cap">1.500 <small>peserta</small></output>
-          </div>
-          <span class="chip" id="cap-rec">Rekomendasi: Paket Professional</span>
-        </div>
-        <input class="range" id="cap" type="range" min="100" max="10000" step="100" value="1500" aria-label="Perkiraan jumlah peserta">
-        <div class="ticks" aria-hidden="true">
-          <span style="left:0">100</span><span style="left:24.24%">2.500</span><span style="left:49.49%">5.000</span><span style="left:100%">10.000+</span>
-        </div>
-      </div>
-
-      <div class="plans">
-        <article class="plan" data-plan="starter">
-          <div class="plan__head"><h3>Starter</h3><span class="chip" data-rec hidden>Direkomendasikan</span></div>
-          <div class="plan__price">Rp 500.000</div>
-          <div class="plan__cap">Hingga 500 peserta · 1 event</div>
-          <ul>
-            <li><svg class="icon"><use href="#i-check"/></svg>Formulir registrasi</li>
-            <li><svg class="icon"><use href="#i-check"/></svg>E-ticket QR</li>
-            <li><svg class="icon"><use href="#i-check"/></svg>Aplikasi scanner smartphone</li>
-            <li><svg class="icon"><use href="#i-check"/></svg>Email konfirmasi</li>
-            <li><svg class="icon"><use href="#i-check"/></svg>Ekspor Excel</li>
-          </ul>
-          <a class="btn btn--soft" href="#" data-wa-plan="Starter" target="_blank" rel="noopener">Pilih &amp; Ajukan Pendaftaran</a>
-        </article>
-
-        <article class="plan" data-plan="professional">
-          <div class="plan__head"><h3>Professional</h3><span class="chip chip--ok">Pilihan Terpopuler</span></div>
-          <div class="plan__price">Rp 1.500.000</div>
-          <div class="plan__cap">Hingga 2.500 peserta · 5 event</div>
-          <ul>
-            <li class="plan__lead">Semua di Starter, ditambah:</li>
-            <li><svg class="icon"><use href="#i-check"/></svg>Link &amp; branding kustom</li>
-            <li><svg class="icon"><use href="#i-check"/></svg>Check-in multi-petugas</li>
-            <li><svg class="icon"><use href="#i-check"/></svg>Prioritas verifikasi pembayaran</li>
-            <li><svg class="icon"><use href="#i-check"/></svg>Modul hiburan audiens (opsional)</li>
-            <li><svg class="icon"><use href="#i-check"/></svg>Ekspor kehadiran real-time</li>
-          </ul>
-          <a class="btn btn--primary" href="#" data-wa-plan="Professional" target="_blank" rel="noopener">Pilih &amp; Ajukan Pendaftaran</a>
-        </article>
-
-        <article class="plan" data-plan="enterprise">
-          <div class="plan__head"><h3>Enterprise</h3><span class="chip" data-rec hidden>Direkomendasikan</span></div>
-          <div class="plan__price">Rp 3.500.000</div>
-          <div class="plan__cap">Hingga 10.000 peserta · 999 event</div>
-          <ul>
-            <li class="plan__lead">Semua di Professional, ditambah:</li>
-            <li><svg class="icon"><use href="#i-check"/></svg>Bantuan teknis on-site</li>
-            <li><svg class="icon"><use href="#i-check"/></svg>Keempat modul interaktif</li>
-            <li><svg class="icon"><use href="#i-check"/></svg>Kustomisasi domain &amp; branding penuh</li>
-            <li><svg class="icon"><use href="#i-check"/></svg>SLA 99.98%</li>
-          </ul>
-          <a class="btn btn--soft" href="#" data-wa-plan="Enterprise" target="_blank" rel="noopener">Pilih &amp; Ajukan Pendaftaran</a>
-        </article>
-      </div>
     </div>
   </div>
 </section>
 
 <!-- ───────── FAQ ───────── -->
-<section class="section" id="faq" aria-labelledby="faq-title">
+<section class="section section--lav" id="faq" aria-labelledby="faq-title">
   <div class="wrap faq">
     <div class="faq__intro">
       <h2 id="faq-title">Pertanyaan yang sering diajukan</h2>
       <p>Hal-hal yang biasanya ditanyakan panitia sebelum memilih paket.</p>
-      <a class="btn btn--soft" href="#kontak">Tanya tim kami</a>
+      <a class="btn btn--outline" href="#kontak">Tanya tim kami</a>
     </div>
     <div class="faq__list">
       <details class="qa" open>
-        <summary>Bagaimana peserta mendapatkan tiket?<svg class="icon"><use href="#i-plus"/></svg></summary>
+        <summary>Bagaimana peserta mendapatkan tiket?<span class="qa__ic" aria-hidden="true"></span></summary>
         <p>Peserta mengisi formulir registrasi. Setelah panitia menyetujui, e-tiket QR unik dikirim otomatis lewat email.</p>
       </details>
       <details class="qa">
-        <summary>Apakah perlu alat scanner khusus?<svg class="icon"><use href="#i-plus"/></svg></summary>
+        <summary>Apakah perlu alat scanner khusus?<span class="qa__ic" aria-hidden="true"></span></summary>
         <p>Tidak. Petugas gerbang memindai tiket memakai kamera smartphone. Paket Professional ke atas mendukung check-in oleh beberapa petugas sekaligus.</p>
       </details>
       <details class="qa">
-        <summary>Bagaimana tiket dilindungi dari pemalsuan?<svg class="icon"><use href="#i-plus"/></svg></summary>
+        <summary>Bagaimana tiket dilindungi dari pemalsuan?<span class="qa__ic" aria-hidden="true"></span></summary>
         <p>Setiap tiket memiliki barcode anti-pemalsuan dengan penandatanganan HMAC-SHA256, dan tiket yang sudah dipakai langsung ditolak saat dipindai ulang.</p>
       </details>
       <details class="qa">
-        <summary>Berapa banyak peserta yang didukung?<svg class="icon"><use href="#i-plus"/></svg></summary>
+        <summary>Berapa banyak peserta yang didukung?<span class="qa__ic" aria-hidden="true"></span></summary>
         <p>Starter hingga 500 peserta, Professional hingga 2.500, dan Enterprise hingga 10.000 peserta dengan SLA 99.98%.</p>
       </details>
       <details class="qa">
-        <summary>Bagaimana data kehadiran diunduh?<svg class="icon"><use href="#i-plus"/></svg></summary>
+        <summary>Bagaimana data kehadiran diunduh?<span class="qa__ic" aria-hidden="true"></span></summary>
         <p>Data kehadiran terkumpul di satu tempat dan bisa diunduh sebagai file Excel (.xlsx) dengan satu klik. Paket Professional ke atas menyediakan ekspor kehadiran real-time.</p>
       </details>
       <details class="qa">
-        <summary>Apakah modul interaktif termasuk di semua paket?<svg class="icon"><use href="#i-plus"/></svg></summary>
+        <summary>Apakah modul interaktif termasuk di semua paket?<span class="qa__ic" aria-hidden="true"></span></summary>
         <p>Modul hiburan audiens bersifat opsional di paket Professional, dan keempat modul interaktif (Lucky Draw, Photo Wall, Stage Quiz, Photo Quest) sudah termasuk di Enterprise.</p>
       </details>
     </div>
   </div>
 </section>
 
-<!-- ───────── Closing CTA ───────── -->
-<section class="section--panel" id="kontak" aria-labelledby="kontak-title">
-  <div class="panel closing">
-    <div class="clouds clouds--back" aria-hidden="true"></div>
-    <div class="bgfx" aria-hidden="true">
-      <i class="bgfx__glow"></i>
-      <i class="bgfx__ring r1"></i><i class="bgfx__ring r2"></i>
+<!-- ───────── Final CTA ───────── -->
+<section class="closing" id="kontak" aria-labelledby="kontak-title">
+  <div class="closing__rays" aria-hidden="true"></div>
+  <div class="wrap closing__grid">
+    <div class="closing__copy">
+      <h2 id="kontak-title">Siap menjalankan event Anda?</h2>
+      <p>Ceritakan acara Anda, nanti kami bantu pilih paketnya.</p>
+      <ul class="closing__points">
+        <li>Bantu hitung kebutuhan peserta</li>
+        <li>Pilih modul games yang cocok</li>
+        <li>Ngobrol lewat WhatsApp atau email</li>
+      </ul>
+      <div class="hero__cta">
+        <a class="btn btn--mint btn--lg" href="#" data-wa-general target="_blank" rel="noopener"><svg class="icon icon--sm"><use href="#i-chat"/></svg>Hubungi via WhatsApp</a>
+        <a class="btn btn--outline-light btn--lg" href="mailto:support@platform.id"><svg class="icon icon--sm"><use href="#i-mail"/></svg>Kirim Email</a>
+      </div>
     </div>
-    <div class="wrap cta">
-      <div class="cta__copy">
-        <span class="cta__eyebrow">Konsultasi paket</span>
-        <h2 id="kontak-title">Mau mulai?</h2>
-        <p>Ceritakan acara Anda, nanti kami bantu pilih paketnya.</p>
-        <ul class="cta__points">
-          <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Bantu hitung kebutuhan peserta</li>
-          <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Pilih modul games yang cocok</li>
-          <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Ngobrol lewat WhatsApp atau email</li>
-        </ul>
-        <div class="hero__cta">
-          <a class="btn btn--light" href="#" data-wa-general target="_blank" rel="noopener"><svg class="icon icon--sm"><use href="#i-phone"/></svg>Hubungi via WhatsApp</a>
-          <a class="btn btn--ghost" href="mailto:support@platform.id"><svg class="icon icon--sm"><use href="#i-mail"/></svg>Kirim Email</a>
-        </div>
-      </div>
-      <!-- Slot visual: bisa diganti foto acara (img.cta__photo) kalau sudah ada -->
-      <div class="cta__media" aria-hidden="true">
-        <div class="cta__plate"></div>
-        <div class="phone cta__phone">
-          <div class="phone__screen">
-            <div class="phone__status"><span>09:41</span><span class="phone__island"></span><span class="phone__sys"></span></div>
-            <div class="phone__app"><b>Tiket saya</b><span class="chip">TERDAFTAR</span></div>
-            <div class="wallet">
-              <div class="wallet__top"><small>Nusantara Summit 2026</small><strong>VIP</strong></div>
-              <svg class="wallet__qr" data-qr="TCK-VIP-CTA-2026" viewBox="0 0 25 25"></svg>
-              <dl class="wallet__dl"><div><dt>Peserta</dt><dd>Budi Hartanto</dd></div></dl>
-            </div>
-            <div class="phone__home"></div>
-          </div>
-        </div>
-        <div class="cta__chip cta__chip--a"><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><div><b>Siti Rahmawati</b><span>Masuk berhasil · Pintu 01</span></div></div>
-        <div class="cta__chip cta__chip--b"><span class="gi"><svg class="icon"><use href="#i-bolt"/></svg></span><div><b>Speed Quiz</b><span>Live · 7 dari 10 soal</span></div></div>
-        <div class="cta__chip cta__chip--c"><span class="gi"><svg class="icon"><use href="#i-gift"/></svg></span><div><b>Lucky Draw</b><span>3 pemenang terpilih</span></div></div>
-      </div>
+    <div class="closing__art" aria-hidden="true">
+      <div class="float float--c1"><div class="chipcard notched"><span class="tick"><svg class="icon icon--sm"><use href="#i-check"/></svg></span><div><b>Siti Rahmawati</b><small>Masuk berhasil · Pintu 01</small></div></div></div>
+      <div class="float float--c2"><div class="chipcard chipcard--navy notched"><span class="gi"><svg class="icon icon--sm"><use href="#i-bolt"/></svg></span><div><b>Speed Quiz</b><small>Live · 7 dari 10 soal</small></div></div></div>
+      <div class="float float--c3"><div class="chipcard notched"><span class="gi gi--violet"><svg class="icon icon--sm"><use href="#i-gift"/></svg></span><div><b>Lucky Draw</b><small>3 pemenang terpilih</small></div></div></div>
     </div>
   </div>
 </section>
@@ -568,14 +703,19 @@
   <div class="wrap">
     <div class="foot__grid">
       <div class="foot__brand">
-        <a class="brand" href="#ringkasan"><span class="brand__mark"><svg class="icon"><use href="#i-mark"/></svg></span>Antigravity</a>
+        <a class="logo logo--white" href="#ringkasan" aria-label="Tiketo, ke atas">
+          <svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <span class="logo__word" aria-hidden="true">T<span class="logo__i">ı</span>keto</span>
+        </a>
         <p>Platform tiket acara untuk registrasi, e-tiket QR, check-in, dan games interaktif.</p>
-        <form class="subscribe" id="subscribe" novalidate hidden>
-          <label class="sr-only" for="sub-email">Alamat email</label>
-          <input class="input" id="sub-email" type="email" placeholder="Email Anda" autocomplete="email" required>
-          <button class="btn btn--primary btn--sm" type="submit">Kirim</button>
+        <form class="subscribe" id="subscribe" novalidate>
+          <label for="sub-email">Kabar fitur &amp; layanan terbaru</label>
+          <div class="subscribe__row">
+            <input class="input input--dark" id="sub-email" type="email" placeholder="Email Anda" autocomplete="email" aria-describedby="sub-msg" required>
+            <button class="btn btn--mint" type="submit">Kirim</button>
+          </div>
+          <div class="sub-msg" id="sub-msg" role="status" aria-live="polite"></div>
         </form>
-        <div class="sub-msg" id="sub-msg" hidden role="status" aria-live="polite"></div>
       </div>
 
       <div class="foot__col">
@@ -591,6 +731,7 @@
       <div class="foot__col">
         <h4>Manajemen Platform</h4>
         <ul>
+          <li><a href="#" data-cms>CMS Organizer</a></li>
           <li><a href="#">Portal Superadmin</a></li>
           <li><a href="#">Portal Tenant</a></li>
           <li><a href="#biaya">Simulasi Biaya Lisensi</a></li>
@@ -601,9 +742,9 @@
       <div class="foot__col">
         <h4>Kontak &amp; Layanan</h4>
         <ul>
-          <li class="contact"><svg class="icon"><use href="#i-mail"/></svg><a href="mailto:support@platform.id">support@platform.id</a></li>
-          <li class="contact"><svg class="icon"><use href="#i-phone"/></svg><a href="#" data-wa-general target="_blank" rel="noopener">+62 812-9876-5432</a></li>
-          <li class="contact"><svg class="icon"><use href="#i-pin"/></svg><span>JCC Senayan, Jakarta</span></li>
+          <li class="contact"><svg class="icon icon--sm"><use href="#i-mail"/></svg><a href="mailto:support@platform.id">support@platform.id</a></li>
+          <li class="contact"><svg class="icon icon--sm"><use href="#i-phone"/></svg><a href="#" data-wa-general target="_blank" rel="noopener">+62 858-1930-1116</a></li>
+          <li class="contact"><svg class="icon icon--sm"><use href="#i-pin"/></svg><span>JCC Senayan, Jakarta</span></li>
         </ul>
       </div>
     </div>
@@ -619,7 +760,12 @@
   </div>
 </footer>
 
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
 <script src="app.js"></script>
-<script src="motion.js"></script>
+<script src="story.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="gsap-motion.js"></script>
 </body>
 </html>

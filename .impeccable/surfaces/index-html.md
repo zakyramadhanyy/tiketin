@@ -5,20 +5,20 @@ primary_target: "index.html"
 related_targets: []
 ---
 
-# Surface brief: index.html (Antigravity Ticketing landing)
+# Surface brief: index.html (Tiketo landing)
 
-Mode: Persuade. Visitor: event organizer/committee deciding on a package. Action: pick a package and send a registration request (WhatsApp/email). Content: existing Indonesian copy, plans, modules, contacts. No customer logos or testimonials exist; none are fabricated. Stack: static HTML/CSS/JS, Plus Jakarta Sans pinned by user. Visual direction pinned by the user's reference image (B2B SaaS, sky gradient with clouds, soft white cards).
+Mode: Persuade. Visitor: Indonesian event organizer/panitia (100 to 10,000+ attendees) deciding on a package. Action: "Daftar Sekarang" opens a prefilled WhatsApp chat; per-plan and per-module WhatsApp requests. Content: existing Indonesian copy, plans, modules, contacts (support@platform.id kept, PT Antigravity Karya Global). Brand renamed to Tiketo (tiketo.id) per user brief; logo redrawn as inline SVG. No customer logos or testimonials; none fabricated. Stack: static HTML/CSS/JS. Direction pinned by the user's brief (supersedes the earlier sky direction).
 
 ## Direction contract
 
-THESIS: The ticketing flow itself is the hero. The page proves the product by letting the visitor register, get a ticket, scan it, and price a package, on one calm sky-to-white surface. Refuses the dark, dense "event platform" look and the equal-card feature grid.
+THESIS: Serious ticketing infrastructure with a festival spirit: the page behaves like a lucky-draw countdown that lands on a working product. Refuses the generic SaaS centred-hero-plus-card-row and the dark neon event-platform look.
 
-OWN-WORLD: Daytime sky. Deep-to-pale blue gradient ground with slow-drifting soft clouds, white rounded surfaces (16-24px) with one soft shadow and no borders, one vivid blue action color, navy ink, Plus Jakarta Sans only. Product UI mockups are the imagery. Recognizable with copy removed: blue sky, clouds, floating white product frames fading into white.
+OWN-WORLD: Electric violet #5405F3 leads (hero, highlighted plan, final CTA), mint #2DE696/#70F9AB is the spark only (success, active dots, pointer, price highlights, never as text on white), ink navy #08143E grounds (text, credibility section, footer). Lavender #F6F4FF grounds, #E6E2F5 hairlines. Notched ticket cards, pill controls, mint dot motif, radial wheel segments, -7deg tilt on floating tickets, downward mint pointer. Plus Jakarta Sans 800 display, tabular bold numerals.
 
-STORY: Organizer understands in seconds that this issues QR e-tickets and runs gate check-in, believes it by operating the demo, then picks a package by capacity and sends a request.
+STORY: Organizer sees the flow in seconds (register, QR ticket, gate scan, export), believes it by operating the demo, prices by capacity, and opens WhatsApp.
 
-FIRST VIEWPORT: Floating pill nav (logo left, five section links, CMS Organizer + primary action right). Centered white H1 on the deepest sky, one-line sub, two buttons (Estimasi Biaya Paket primary, Lihat Alur Kerja secondary). Below, a browser-framed attendance dashboard with an e-ticket card overlapping its edge, the bottom of the frame fading into white. Clouds drift behind the frame.
+FIRST VIEWPORT: Sticky white-blur header (logo, 5 links, violet "Daftar Sekarang" pill). Violet hero: left white H1 with "Check-In" in mint, sub, mint + outline-white CTAs; right the Nusantara Summit dashboard with tilted ticket cards and a mini prize wheel that spins in and lands its pointer.
 
-FORM: user-pinned reference (centered SaaS landing with bento features, pricing on sky, closing CTA on sky); seed: none (unavailable).
+FORM: user-pinned brief structure (10 sections as listed); seed: none (unavailable).
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

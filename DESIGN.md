@@ -132,7 +132,7 @@ Depth is real 3D (CSS `perspective`, `preserve-3d`, `translateZ`), never a drop-
 
 ### CMS console (cms.html)
 
-`cms.html` is a redesign of the real Antigravity CMS superadmin portal (admin-ticketing-system.chameleon.co.id): eight hash-routed pages (Overview & KPI, Kelola Harga & Paket, Modul & Add-on, Status & Kendala Sistem, Log Audit Platform, Direktori Tenant, Antrean Mutasi, Scan QR). Data is copied from the live portal as read on 12 Nov 2026; the only invented rows are two sample tickets (TK-2026-0002/0003) so the 67% check-in rate stays consistent. Actions (verify or reject a payment, edit plans, toggle modules, tenant access, diagnostics, scan) mutate in-memory state and append to the audit log. Replace the `DATA` block with API calls for live data.
+`cms.html` is a redesign of the real Antigravity CMS superadmin portal (admin-ticketing-system.chameleon.co.id): eight hash-routed pages (Overview & KPI, Kelola Harga & Paket, Modul & Add-on, Status & Kendala Sistem, Log Audit Platform, Direktori Tenant, Antrean Mutasi, plus SMTP & Email; the old Scan QR page moved to the Organizer role as the Scanner hub). Data is copied from the live portal as read on 12 Nov 2026; the only invented rows are two sample tickets (TK-2026-0002/0003) so the 67% check-in rate stays consistent. Actions (verify or reject a payment, edit plans, toggle modules, tenant access, diagnostics, scan) mutate in-memory state and append to the audit log. Replace the `DATA` block with API calls for live data.
 
 The CMS inherits the landing world and adds Operate-mode rules:
 
@@ -143,6 +143,16 @@ The CMS inherits the landing world and adds Operate-mode rules:
 - **Status chips**: Menunggu = warn, Disetujui = blue, Tiket terkirim = neutral, Check-in = ok. Category chips: Regular neutral, VIP blue, VVIP ink.
 - **Motion**: sliding indicators for the period control and tabs, count-up numbers, bars that grow, a line that draws, popovers that scale in. Everything yields to `prefers-reduced-motion`.
 - **Data**: all figures are demo data labelled "Data contoh". Replace the `DATA CONTOH` block in the script with API data.
+
+### CMS per role (cms.html + cms-organizer.js + cms-data.js) and field surfaces
+
+The CMS is one shell with a login screen; the role of the signed-in account decides the menu (see `CMS_ROLE_MAP.md`). Shared rules added for the role build:
+
+- **Paywall / locked state**: a locked feature stays visible and navigable (amber `#fff3df` lock chip in the nav, tab, or mode card) and opens a lock panel that says what is missing, which plans or add-ons unlock it, and one primary CTA (upgrade or buy add-on). Never hide a paid feature silently, never disable it without an explanation.
+- **Guard UI**: toasts come in four kinds (success green, error red, warning amber, info blue icon on the ink pill); destructive or session-ending actions use the confirm dialog with a red alert tile; editors (event editor, form builder) mark unsaved state (amber dot + sticky ink save bar) and intercept navigation with a three-way dialog (stay / discard / save and continue).
+- **Loading and empty**: the first visit to a page shows a shimmer skeleton for ~260ms; every list has an empty state that names the next step.
+- **Scanner kiosk (`scan.html`)**: Operate mode outdoors. Light high-contrast surfaces, 56–60px targets, full-bleed result panel in solid ok `#05603f` / warn `#8a3a00` / bad `#9b1c1c` with the verdict in 2–3.5rem type, plus sound and vibration.
+- **Stage screen (`screen.html`)**: projector in a dim hall, so it is the only dark surface: the landing's deep sky (`#1a5cc4 → #0b3f9e → #071f52`) with display type up to 6rem. Quiz answer tiles keep four fixed hues (red, blue, amber, green) because players match them by colour from their phones.
 
 ## Shapes
 
