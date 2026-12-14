@@ -1250,7 +1250,7 @@
   const loginErr = (kind, title, msg) => { const el = $("#loginErr"); el.className = `alert alert--${kind}`; el.innerHTML = `${icon(kind === "warn" ? "i-clock" : "i-alert", "ic")}<div><b>${title}</b><span>${msg}</span></div>`; el.hidden = false; };
   function checkAccount(email) {
     const acc = ACCOUNTS.find((a) => a.email === email);
-    if (!acc) return { err: ["bad", "Email atau kata sandi tidak cocok", "Periksa lagi, atau pilih salah satu akun demo di bawah."] };
+    if (!acc) return { err: ["bad", "Email atau kata sandi tidak cocok", "Periksa lagi email dan kata sandi Anda."] };
     if (acc.pending) return { err: ["warn", "Akun belum diverifikasi finance", "Bukti transfer Anda sedang ditinjau. Anda bisa masuk setelah pembayaran diverifikasi; kabar dikirim lewat email."] };
     if (acc.role === "ORGANIZER") { const tn = S.tenants.find((x) => x.slug === acc.tenant); if (tn && !tn.on) return { err: ["bad", "Akun diblokir", "Akses tenant ini dinonaktifkan oleh Superadmin. Hubungi support@platform.id untuk membukanya."] }; }
     return { acc };

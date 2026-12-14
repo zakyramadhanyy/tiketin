@@ -12,7 +12,7 @@ Pemetaan isi `CMS_Feature_List_By_Role.pdf` ke prototipe di folder ini. Semua ha
 | `scan.html` | Standalone Scanner PWA (`/scan`): Barcode gun, Kamera QR, Face recognition |
 | `screen.html` | Layar panggung / TV: `#quiz`, `#bingo`, `#luckydraw`, `#photohunt` |
 
-Akun demo ada di layar login (kata sandi apa pun, min. 6 karakter).
+Daftar akun demo disembunyikan dari layar login. Ketik manual (kata sandi apa pun, min. 6 karakter): `admin@platform.id` (Superadmin), `rian@techfest2026.id` (Organizer), `sarah@apexevents.id` (Organizer tanpa event), `budi@cloudsummit.id` (belum diverifikasi).
 
 ## 1. Fitur global
 
